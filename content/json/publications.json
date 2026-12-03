@@ -6,7 +6,7 @@
     "venue": "IEEE Transactions on Quantum Engineering (TQE)",
     "year": "2026",
     "status": "Accepted",
-    "bibtex": "@ARTICLE{huang2026zap,\n  author={Huang, Chen and Zhao, Xi and Xu, Hongze and Zhuang, Wei-feng and Hu, Meng-Jun and Liu, Dong E. and Wang, Jingbo},\n  journal={IEEE Transactions on Quantum Engineering}, \n  title={ZAP: Zoned Architecture and Performant Compiler for Field-Programmable Atom Array}, \n  year={2026},\n  volume={7},\n  number={},\n  pages={3103619-3103619},\n  keywords={Qubit;Program processors;Arrays;Atoms;Circuits;Timing;Computer architecture;Architecture;Crosstalk;Routing;Neutral atoms;quantum compiler;quantum computing},\n  doi={10.1109/TQE.2026.3696707}}",
+    "bibtex": "@article{huang2026zap,\n  author={Huang, Chen and Zhao, Xi and Xu, Hongze and Zhuang, Wei-feng and Hu, Meng-Jun and Liu, Dong E. and Wang, Jingbo},\n  journal={IEEE Transactions on Quantum Engineering}, \n  title={ZAP: Zoned Architecture and Performant Compiler for Field-Programmable Atom Array}, \n  year={2026},\n  volume={7},\n  number={},\n  pages={3103619-3103619},\n  keywords={Qubit;Program processors;Arrays;Atoms;Circuits;Timing;Computer architecture;Architecture;Crosstalk;Routing;Neutral atoms;quantum compiler;quantum computing},\n  doi={10.1109/TQE.2026.3696707}}",
     "links": [
       {
         "label": "IEEE Xplore",
@@ -24,15 +24,17 @@
     "authors": "Chen Huang*, Jingbo Wang*, Zhemin Zhang, Ming Zhong, Zhuo Fu, Zhiding Liang, Yuan Sun, Dong E. Liu",
     "venue": "IEEE International Symposium on High-Performance Computer Architecture (HPCA)",
     "year": "2027",
-    "status": "Accepted"
-  },
-  {
-    "kind": "conference",
-    "title": "Emulating Rydberg Array Dynamics with SpaceQat",
-    "authors": "Enhyeok Jang, Chen Huang, Xiangyu Ren, Zhemin Zhang, Boxi Li, Zhiding Liang, Won Woo Ro",
-    "venue": "The 11th International Conference On Consumer Electronics (ICCE) Asia (ICCE-ASIA)",
-    "year": "2026",
-    "status": "Accepted"
+    "status": "Accepted",
+    "links": [
+      {
+        "label": "arXiv",
+        "href": "https://arxiv.org/abs/2606.31833"
+      },
+      {
+        "label": "PDF",
+        "href": "https://arxiv.org/pdf/2606.31833"
+      }
+    ]
   },
   {
     "kind": "conference",
@@ -41,14 +43,15 @@
     "venue": "Design Automation Conference (DAC)",
     "year": "2026",
     "status": "Accepted",
+    "bibtex": "@inproceedings{10.1145/3770743.3804196,\n  author = {Kong, Lingyi and Huang, Chen and Zhang, Zhemin and Zhou, Yidong and Ren, Xiangyu and Li, Shaochen and Liang, Zhiding},\n  title = {Compiler Framework for Directional Transport in Zoned Neutral-Atom Systems with AOD Assistance: A Hybrid Remote CZ Approach},\n  year = {2026},\n  isbn = {9798400722547},\n  publisher = {Association for Computing Machinery},\n  address = {New York, NY, USA},\n  url = {https://doi.org/10.1145/3770743.3804196},\n  doi = {10.1145/3770743.3804196},\n  booktitle = {Proceedings of the 63rd ACM/IEEE Design Automation Conference},\n  articleno = {300},\n  numpages = {7},\n  location = {Long Beach, CA, USA},\n  series = {DAC '26}\n}",
     "links": [
       {
-        "label": "arXiv",
-        "href": "https://arxiv.org/abs/2604.11000"
+        "label": "ACM DL",
+        "href": "https://dl.acm.org/doi/10.1145/3770743.3804196"
       },
       {
         "label": "PDF",
-        "href": "https://arxiv.org/pdf/2604.11000"
+        "href": "https://dl.acm.org/doi/epdf/10.1145/3770743.3804196"
       }
     ]
   },
