@@ -5,8 +5,7 @@ import SEO from "@components/seo";
 
 import Layout from "@components/Layout/Layout";
 
-import NoteCard from "@src/components/Notes/NoteCard";
-import NoteLayout from "@src/components/Notes/NotesLayout";
+import NotesIndex from "@components/Notes/NotesIndex";
 
 const UniversitiesPage = ({ data, pageContext }) => {
   const { t } = useTranslation();
@@ -23,26 +22,11 @@ const UniversitiesPage = ({ data, pageContext }) => {
     <Layout>
       <SEO title={uniHeader + " | " + t("global.name")} />
 
-      <NoteLayout>
-        <h1>{uniHeader}</h1>
-        <br />
-        <br />
-        {edges.map(({ node }) => {
-          const { slug } = node.fields;
-          const { title, date, notetags, institution } = node.frontmatter;
-          return (
-            <NoteCard
-              notetags={notetags}
-              key={node.id}
-              slug={slug}
-              title={title}
-              date={date}
-              institution={institution}
-              excerpt={node.excerpt}
-            />
-          );
-        })}
-      </NoteLayout>
+      <NotesIndex
+        edges={edges}
+        category="institution"
+        archive={institutionName}
+      />
     </Layout>
   );
 };
@@ -74,17 +58,7 @@ export const pageQuery = graphql`
       totalCount
       edges {
         node {
-          id
-          excerpt
-          fields {
-            slug
-          }
-          frontmatter {
-            notetags
-            title
-            date
-            institution
-          }
+          ...NoteIndexEntry
         }
       }
     }

@@ -41,17 +41,20 @@ describe("App", () => {
   });
 
   it("should navigate to notes", () => {
-    const editGithubUrl = `https://github.com/chenx820/chenx820.github.io/tree/main/content/notes/any-post/index.md`;
-    cy.findByText(/notes/i, { selector: "a" })
-      .click()
-      .findByText(/Random note/i)
-      .findByText(/Tags/i);
+    cy.get('a[href="/notes/"]').filter(":visible").first().click();
+    cy.get('input[type="search"]').should("be.visible");
+    cy.contains(/Random note/i).should("not.exist");
 
-    cy.findByText(/Exciting New Features In Javascript/i, { selector: "h2" })
-      .click()
-      .findByText(/Exciting New Features In Javascript/i, { selector: "h1" })
-      .findByText(/Share on/i)
-      .findByText(/Edit post on GitHub/i, { selector: "a" })
-      .should("have.attr", "href", editGithubUrl);
+    cy.get("article h2 a")
+      .first()
+      .then(($link) => {
+        const title = $link.text();
+        cy.wrap($link).click();
+        cy.get("h1").should("have.text", title);
+        cy.contains(/Random note/i).should("not.exist");
+        cy.get(
+          'a[href*="github.com/chenx820/chenx820.github.io/tree/main/content/notes/"]',
+        ).should("exist");
+      });
   });
 });

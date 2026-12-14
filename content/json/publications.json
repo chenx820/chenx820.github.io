@@ -2,7 +2,7 @@
   {
     "kind": "journal",
     "title": "ZAP: Zoned Architecture and Performant Compiler for Field Programmable Atom Array",
-    "authors": "Chen Huang*, Xi Zhao*, Hongze Xu*, Weifeng Zhuang, Meng-Jun Hu, Dong E. Liu, Jingbo Wang",
+    "authors": "Chen Huang†, Xi Zhao†, Hongze Xu†, Weifeng Zhuang, Meng-Jun Hu, Dong E. Liu*, Jingbo Wang*",
     "venue": "IEEE Transactions on Quantum Engineering (TQE)",
     "year": "2026",
     "status": "Accepted",
@@ -16,12 +16,18 @@
         "label": "PDF",
         "href": "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11535023"
       }
-    ]
+    ],
+    "shortVenue": "TQE",
+    "figure": "zap",
+    "summary": "ZAP divides an atom array into zones and schedules atom movement and gates together to limit crosstalk.",
+    "summaryZh": "ZAP 将原子阵列划分为不同功能区，协同调度原子搬运和量子门操作，减少串扰。",
+    "figureNumber": 4,
+    "figureSource": "/research/zap_tqe_2026.pdf#page=9"
   },
   {
     "kind": "conference",
     "title": "BRIDGE: Lazy-Move Compilation for Dual-Species Neutral-Atom Quantum Computers",
-    "authors": "Chen Huang*, Jingbo Wang*, Zhemin Zhang, Ming Zhong, Zhuo Fu, Zhiding Liang, Yuan Sun, Dong E. Liu",
+    "authors": "Chen Huang†, Jingbo Wang†*, Zhemin Zhang, Ming Zhong, Zhuo Fu, Zhiding Liang*, Yuan Sun*, Dong E. Liu*",
     "venue": "IEEE International Symposium on High-Performance Computer Architecture (HPCA)",
     "year": "2027",
     "status": "Accepted",
@@ -34,12 +40,18 @@
         "label": "PDF",
         "href": "https://arxiv.org/pdf/2606.31833"
       }
-    ]
+    ],
+    "shortVenue": "HPCA",
+    "figure": "bridge",
+    "summary": "BRIDGE uses a second atomic species to relay interactions between distant qubits, reducing the need to move data atoms.",
+    "summaryZh": "BRIDGE 用另一种原子在远距离量子比特之间中继相互作用，减少数据原子的搬运。",
+    "figureNumber": 5,
+    "figureSource": "https://arxiv.org/pdf/2606.31833#page=5"
   },
   {
     "kind": "conference",
     "title": "Compiler Framework for Directional Transport in Zoned Neutral Atom Systems with AOD Assistance: A Hybrid Remote CZ Approach",
-    "authors": "Lingyi Kong*, Chen Huang*, Zhemin Zhang, Yidong Zhou, Xiangyu Ren, Shaochen Li, Zhiding Liang",
+    "authors": "Lingyi Kong†, Chen Huang†, Zhemin Zhang, Yidong Zhou, Xiangyu Ren, Shaochen Li, Zhiding Liang*",
     "venue": "Design Automation Conference (DAC)",
     "year": "2026",
     "status": "Accepted",
@@ -53,12 +65,18 @@
         "label": "PDF",
         "href": "https://dl.acm.org/doi/epdf/10.1145/3770743.3804196"
       }
-    ]
+    ],
+    "shortVenue": "DAC",
+    "figure": "remote-cz",
+    "summary": "A chain of auxiliary atoms carries a Rydberg excitation between stationary qubits to implement a remote CZ gate.",
+    "summaryZh": "通过辅助原子链定向传递里德堡激发，在不搬运数据原子的情况下实现远程 CZ 门。",
+    "figureNumber": 1,
+    "figureSource": "https://arxiv.org/pdf/2604.11000#page=1"
   },
   {
     "kind": "preprint",
     "title": "Compiler Framework for 3D Neutral-Atom Quantum Computers",
-    "authors": "Chen Huang, Zhemin Zhang, Zhao Zhang, Xudong Lv, Zhiding Liang",
+    "authors": "Chen Huang, Zhemin Zhang, Zhao Zhang, Xudong Lv*, Zhiding Liang*",
     "venue": "arXiv:2608.01316 [quant-ph]",
     "year": "2026",
     "status": "Preprint",
@@ -71,7 +89,13 @@
         "label": "PDF",
         "href": "https://arxiv.org/pdf/2608.01316"
       }
-    ]
+    ],
+    "shortVenue": "arXiv",
+    "figure": "piqasso",
+    "summary": "Piqasso routes atoms vertically between storage, entanglement and readout layers in a 3D array.",
+    "summaryZh": "Piqasso 将存储、纠缠和读出分置于三维阵列的不同层，通过垂直搬运实现层间路由。",
+    "figureNumber": 1,
+    "figureSource": "https://arxiv.org/pdf/2608.01316#page=2"
   },
   {
     "kind": "preprint",
@@ -89,6 +113,12 @@
         "label": "PDF",
         "href": "https://arxiv.org/pdf/2607.08212"
       }
-    ]
+    ],
+    "shortVenue": "arXiv",
+    "figure": "mobius",
+    "summary": "Möbius inversion reveals which qubits share a phase, so the compiler can use native multiqubit gates directly.",
+    "summaryZh": "通过莫比乌斯反演找出共同参与相位操作的量子比特，让编译器直接利用原生多比特门。",
+    "figureNumber": 2,
+    "figureSource": "https://arxiv.org/pdf/2607.08212v2#page=6"
   }
 ]

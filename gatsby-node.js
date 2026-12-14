@@ -106,6 +106,17 @@ exports.onCreateNode = ({ node, getNode, actions }) => {
   });
 
   if (sourceInstanceName === "notes") {
+    const pdfLinks = Array.from(
+      node.rawMarkdownBody.matchAll(/\]\((\/notes\/[^)]+\.pdf)\)/gi),
+      (match) => match[1],
+    );
+    const preview = `/notes/${slugFromTitle}/preview.webp`;
+    createNodeField({ node, name: "pdfLinks", value: [...new Set(pdfLinks)] });
+    createNodeField({
+      node,
+      name: "preview",
+      value: fs.existsSync(path.join(__dirname, "static", preview)) ? preview : null,
+    });
     createNodeField({
       node,
       name: "sourcePath",

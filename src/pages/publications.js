@@ -44,6 +44,12 @@ export const query = graphql`
         kind
         title
         authors
+        shortVenue
+        figure
+        figureNumber
+        figureSource
+        summary
+        summaryZh
         venue
         year
         status
