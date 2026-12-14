@@ -4,7 +4,7 @@ date: 2020-05-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["physics", "undergraduate"]
+notetags: ["physics"]
 ---
 
 These are my notes for the undergraduate Optics course, taught by Professor Lu-Shuai Cao and Professor Ze-Huang Lu. I was honored that they were selected as **exemplary notes** for the course and shared with all my classmates. We took this course online during the unique Spring 2020 term.

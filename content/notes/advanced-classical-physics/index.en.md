@@ -4,7 +4,7 @@ date: 2023-12-31
 author: Chen Huang
 institution: Imperial College London
 institution_slug: imperial-college-london
-notetags: ["physics", "graduate"]
+notetags: ["physics"]
 ---
 
 These are my personal study notes for the graduate-level **Advanced Classical Physics** course. They cover the following key topics:

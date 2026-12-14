@@ -4,7 +4,7 @@ date: 2019-12-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["math", "undergraduate"]
+notetags: ["math"]
 ---
 
 These are my notes for Mathematical Methods in Physics, a course that was divided into two parts, each taught by a different professor.

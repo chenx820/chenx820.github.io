@@ -4,7 +4,7 @@ date: 2018-06-05
 author: 黄晨
 institution: 厦门外国语学校
 institution_slug: xiamen-foreign-language-school
-notetags: ["语文", "高中"]
+notetags: ["语文"]
 ---
 
 这是我高中时为练习语文作文积累的素材，按常见写作主题整理了观点、表达和事例。

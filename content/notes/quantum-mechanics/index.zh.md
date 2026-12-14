@@ -4,7 +4,7 @@ date: 2020-05-31
 author: 黄晨
 institution: 华中科技大学
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["物理", "本科生课程"]
+notetags: ["物理"]
 ---
 
 这里收录了我本科**量子力学**课程的课堂笔记和期末复习提纲，可以配合使用。

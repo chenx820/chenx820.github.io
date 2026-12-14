@@ -4,7 +4,7 @@ date: 2018-05-31
 author: Chen Huang
 institution: Xiamen Foreign Language School
 institution_slug: xiamen-foreign-language-school
-notetags: ["physics", "high school"]
+notetags: ["physics"]
 ---
 
 This is a collection of various notes and summaries for high school physics. The materials come from different sources—some are summaries from question sheets, while others are notes from the excellent courses taught by **Nan Li**.

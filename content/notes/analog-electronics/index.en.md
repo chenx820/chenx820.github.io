@@ -4,7 +4,7 @@ date: 2020-05-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["engineering", "undergraduate"]
+notetags: ["engineering"]
 ---
 
 These are my notes for **Analog Electronics**, taught by Professor Tian-Ping Deng. We took this course online during the spring 2020 term, and my notes are based on the [HUST MOOC](https://www.icourse163.org/course/hust-481015).

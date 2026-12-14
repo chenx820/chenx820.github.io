@@ -4,7 +4,7 @@ date: 2021-09-08
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["physics", "undergraduate"]
+notetags: ["physics"]
 ---
 
 These notes were created to prepare for the final exam in **Electrodynamics**, taught by Professor Zhao-Feng Kang.

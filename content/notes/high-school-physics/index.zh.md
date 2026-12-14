@@ -4,7 +4,7 @@ date: 2018-05-31
 author: 黄晨
 institution: 厦门外国语学校
 institution_slug: xiamen-foreign-language-school
-notetags: ["物理", "高中"]
+notetags: ["物理"]
 ---
 
 这里收录了我高中物理的笔记和复习资料。有些是做题时的总结，有些来自李楠老师的课堂。

@@ -4,7 +4,7 @@ date: 2020-05-31
 author: 黄晨
 institution: 华中科技大学
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["电子技术", "本科生课程"]
+notetags: ["电子技术"]
 ---
 
 **模拟电子技术**由邓天平教授授课。2020 年春季学期，我们因疫情居家上网课，这份笔记主要按照[华中科技大学慕课](https://www.icourse163.org/course/hust-481015)的内容整理。

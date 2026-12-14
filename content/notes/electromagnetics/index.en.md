@@ -4,7 +4,7 @@ date: 2019-12-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["physics", "undergraduate"]
+notetags: ["physics"]
 ---
 
 This is a complete study guide created for the final exam in Professor Xue-Wen Chen's **Electromagnetics** course. The notes offer both a high-level summary and a look at essential physical models.

@@ -4,7 +4,7 @@ date: 2021-09-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["physics", "undergraduate"]
+notetags: ["physics"]
 ---
 
 These are my study notes for the undergraduate course **Introduction to Plasma Physics**, taught by Professor He-Lin Wei.

@@ -4,7 +4,7 @@ date: 2024-05-14
 author: 黄晨
 institution: 帝国理工学院
 institution_slug: imperial-college-london
-notetags: ["物理", "研究生课程"]
+notetags: ["物理"]
 ---
 
 研究生课程**激光技术**分为**激光器件技术**和**非线性光学**两部分，侧重点各有不同。

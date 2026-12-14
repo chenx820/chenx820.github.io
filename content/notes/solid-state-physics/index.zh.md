@@ -4,7 +4,7 @@ date: 2021-12-31
 author: 黄晨
 institution: 华中科技大学
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["物理", "本科生课程", "凝聚态"]
+notetags: ["物理", "凝聚态"]
 ---
 
 这是袁柳松教授讲授的本科**固体物理**课程的复习笔记。

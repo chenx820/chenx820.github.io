@@ -75,7 +75,7 @@
         "dots": {
             "label": "Semiconductor qubits",
             "title": "Charge noise in semiconductor spin qubits",
-            "context": "Imperial College London · Master’s research · 2024–2025",
+            "context": "Imperial College London | Master's research | 2024-2025",
             "description": "I studied how charge fluctuations affect silicon quantum dots. I measured current through the dots as I varied gate voltages, then analyzed fluctuations over time to characterize the noise spectrum.",
             "alt": "Coulomb diamonds measured in a silicon quantum dot",
             "words": [
@@ -87,7 +87,7 @@
         "ions": {
             "label": "Trapped ions",
             "title": "Automatic calibration for trapped-ion systems",
-            "context": "Baidu Research · Research internship · 2023",
+            "context": "Baidu Research | Research internship | 2023",
             "description": "Trapped-ion gates rely on the collective motion of ions in a chain. At Baidu Research, I developed a framework to automate the calibration of vibrational mode frequencies and the coupling between ions and these modes.",
             "alt": "Phonon frequency calibration using a resonance scan",
             "words": [

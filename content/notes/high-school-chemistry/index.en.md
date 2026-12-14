@@ -4,7 +4,7 @@ date: 2017-12-31
 author: Chen Huang
 institution: Xiamen Foreign Language School
 institution_slug: xiamen-foreign-language-school
-notetags: ["chemistry", "high school"]
+notetags: ["chemistry"]
 ---
 
 Here are my notes for high school chemistry, structured in two parts to support both in-depth learning and efficient Gaokao preparation. Special thanks to my classmate **Kunpeng Li**, who generously provided his own class notes for me to reference.

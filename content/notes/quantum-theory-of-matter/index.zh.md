@@ -4,7 +4,7 @@ date: 2024-06-03
 author: 黄晨
 institution: 帝国理工学院
 institution_slug: imperial-college-london
-notetags: ["物理", "研究生课程", "凝聚态"]
+notetags: ["物理", "凝聚态"]
 ---
 
 这是我的**物质的量子理论**课程笔记，系统整理了课上讨论的主要内容：

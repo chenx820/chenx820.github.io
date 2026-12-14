@@ -4,7 +4,7 @@ date: 2020-07-20
 author: Chen Huang
 institution: Peking University
 institution_slug: peking-university
-notetags: ["physics", "graduate"]
+notetags: ["physics"]
 ---
 
 These are my lecture notes from the **Quantum Mechanics II** course, part of the 2020 Summer School at Peking University, taught by Professor Zhixin Qian.

@@ -4,7 +4,7 @@ date: 2020-07-20
 author: 黄晨
 institution: 北京大学
 institution_slug: peking-university
-notetags: ["物理", "研究生课程"]
+notetags: ["物理"]
 ---
 
 这是我参加 2020 年北京大学暑期学校时整理的**量子力学 II**课堂笔记，授课老师是钱志新教授。

@@ -4,7 +4,7 @@ date: 2024-05-14
 author: Chen Huang
 institution: Imperial College London
 institution_slug: imperial-college-london
-notetags: ["physics", "graduate"]
+notetags: ["physics"]
 ---
 
 These notes cover the two main components of the graduate-level Laser Technology course: **Laser Device Technology** and **Nonlinear Optics**. The two topics are quite distinct in their approach.

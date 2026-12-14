@@ -4,7 +4,7 @@ date: 2021-05-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["physics", "undergraduate"]
+notetags: ["physics"]
 ---
 
 This was a particularly challenging course taught by Professor Shun Wang, conducted entirely in **English**, including all coursework and exams. The curriculum was rigorous, requiring us to read and analyze research papers each week and write a term essay.

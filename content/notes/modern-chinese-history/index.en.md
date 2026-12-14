@@ -4,7 +4,7 @@ date: 2019-06-15
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["general", "undergraduate", "mind map"]
+notetags: ["general", "mind map"]
 ---
 
 This mind map was created as a study guide for the final exam in **Modern Chinese History**.

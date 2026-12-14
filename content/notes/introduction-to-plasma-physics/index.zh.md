@@ -4,7 +4,7 @@ date: 2021-09-31
 author: 黄晨
 institution: 华中科技大学
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["物理", "本科生课程"]
+notetags: ["物理"]
 ---
 
 这是我学习本科课程**等离子体物理导论**时整理的笔记。课程由魏和林教授授课，笔记系统梳理了课上涉及的基本概念。

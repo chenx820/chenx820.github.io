@@ -4,7 +4,7 @@ date: 2021-05-31
 author: 黄晨
 institution: 华中科技大学
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["物理", "本科生课程"]
+notetags: ["物理"]
 ---
 
 **热力学与统计物理**由王顺教授授课，课程、作业和考试均使用**英语**，学起来颇有挑战。除了每周阅读和分析研究论文，我们还需要完成一篇学期论文。

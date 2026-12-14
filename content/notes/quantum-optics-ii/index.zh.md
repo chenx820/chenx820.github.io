@@ -4,7 +4,7 @@ date: 2024-06-03
 author: 黄晨
 institution: 帝国理工学院
 institution_slug: imperial-college-london
-notetags: ["物理", "研究生课程"]
+notetags: ["物理"]
 ---
 
 这是我根据研究生课程**量子光学**的讲义整理的笔记，主要内容包括：

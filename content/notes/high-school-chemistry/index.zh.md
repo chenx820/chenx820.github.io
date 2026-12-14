@@ -4,7 +4,7 @@ date: 2017-12-31
 author: 黄晨
 institution: 厦门外国语学校
 institution_slug: xiamen-foreign-language-school
-notetags: ["化学", "高中"]
+notetags: ["化学"]
 ---
 
 这是我的高中化学笔记，主体分为完整课程笔记和考前复习提纲两部分，另附物质结构推理题的整理。特别感谢同学**李坤鹏**提供自己的课堂笔记供我参考。

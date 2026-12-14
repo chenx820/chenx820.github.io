@@ -4,7 +4,7 @@ date: 2024-06-03
 author: Chen Huang
 institution: Imperial College London
 institution_slug: imperial-college-london
-notetags: ["physics", "graduate"]
+notetags: ["physics"]
 ---
 
 These are my notes for the graduate-level **Quantum Optics** course. The material is based on their lecture notes and covers key topics like:

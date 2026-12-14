@@ -4,7 +4,7 @@ date: 2023-12-31
 author: 黄晨
 institution: 帝国理工学院
 institution_slug: imperial-college-london
-notetags: ["物理", "研究生课程"]
+notetags: ["物理"]
 ---
 
 这是我学习研究生课程**高等经典物理**时整理的笔记，主要内容包括：

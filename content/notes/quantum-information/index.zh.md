@@ -4,7 +4,7 @@ date: 2024-05-30
 author: 黄晨
 institution: 帝国理工学院
 institution_slug: imperial-college-london
-notetags: ["物理", "研究生课程", "量子计算"]
+notetags: ["物理", "量子计算"]
 ---
 
 这是我的**量子信息**课程笔记。这门课由我的导师 [Myungshik Kim 教授](https://www.imperial.ac.uk/people/m.kim)讲授，内容很有意思。

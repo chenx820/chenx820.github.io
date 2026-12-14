@@ -4,7 +4,7 @@ date: 2017-12-31
 author: Chen Huang
 institution: Xiamen Foreign Language School
 institution_slug: xiamen-foreign-language-school
-notetags: ["math", "high school"]
+notetags: ["math"]
 ---
 
 Here are my notes for high school mathematics, created specifically for efficient and targeted **Gaokao** preparation.

@@ -4,7 +4,7 @@ date: 2021-12-31
 author: 黄晨
 institution: 华中科技大学
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["物理", "研究生课程"]
+notetags: ["物理"]
 ---
 
 这里收录了李佳华教授讲授的**量子光学**课程的课堂笔记和期末复习提纲。

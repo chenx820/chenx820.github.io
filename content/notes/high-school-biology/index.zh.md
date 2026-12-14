@@ -4,7 +4,7 @@ date: 2017-12-31
 author: 黄晨
 institution: 厦门外国语学校
 institution_slug: xiamen-foreign-language-school
-notetags: ["生物", "高中", "思维导图"]
+notetags: ["生物", "思维导图"]
 ---
 
 这是我备战**高考**时整理的高中生物笔记，汇总了重要概念、图表和解题思路，方便考前集中复习。

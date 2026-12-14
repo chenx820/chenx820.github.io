@@ -4,7 +4,7 @@ date: 2024-01-10
 author: Chen Huang
 institution: Imperial College London
 institution_slug: imperial-college-london
-notetags: ["math", "graduate"]
+notetags: ["math"]
 ---
 
 This was one of my favorite courses at Imperial, taught by the excellent [Professor Fay Dowker](https://profiles.imperial.ac.uk/f.dowker). Her clear teaching was a huge factor in helping me achieve a final grade of 96/100.

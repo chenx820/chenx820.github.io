@@ -4,7 +4,7 @@ date: 2020-05-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["engineering", "undergraduate"]
+notetags: ["engineering"]
 ---
 
 These notes are the ultimate proof of an effective study guide: I used them to learn **Digital Electronics** from scratch in just **three days**, and scored **97/100** on the final exam.

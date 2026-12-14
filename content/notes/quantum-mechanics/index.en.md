@@ -4,7 +4,7 @@ date: 2020-05-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["physics", "undergraduate"]
+notetags: ["physics"]
 ---
 
 Here is a complete study system for the undergraduate **Quantum Mechanics** course. This collection includes both my detailed in-class notes and a condensed guide for final exam preparation.

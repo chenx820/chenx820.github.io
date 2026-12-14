@@ -4,7 +4,7 @@ date: 2019-12-31
 author: 黄晨
 institution: 华中科技大学
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["物理", "本科生课程"]
+notetags: ["物理"]
 ---
 
 这是我为**电磁学**期末考试整理的复习笔记。课程由 Xue-Wen Chen 教授授课，笔记既梳理了知识框架，也总结了常用的物理模型，主要包括：

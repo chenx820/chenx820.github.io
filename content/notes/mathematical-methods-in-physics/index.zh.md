@@ -4,7 +4,7 @@ date: 2019-12-31
 author: 黄晨
 institution: 华中科技大学
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["数学", "本科生课程"]
+notetags: ["数学"]
 ---
 
 这是我的**数学物理方法**课程笔记。课程分为两部分，分别由两位老师授课。

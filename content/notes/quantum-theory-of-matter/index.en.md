@@ -4,7 +4,7 @@ date: 2024-06-03
 author: Chen Huang
 institution: Imperial College London
 institution_slug: imperial-college-london
-notetags: ["physics", "graduate", "condensed matter"]
+notetags: ["physics", "condensed matter"]
 ---
 
 Here are my comprehensive notes for the **Quantum Theory of Matter** course. This document provides a summary of the key topics discussed in the lectures.

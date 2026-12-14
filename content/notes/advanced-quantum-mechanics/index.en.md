@@ -4,7 +4,7 @@ date: 2020-05-31
 author: Chen Huang
 institution: Huazhong University of Science and Technology
 institution_slug: huazhong-university-of-science-and-technology
-notetags: ["physics", "graduate"]
+notetags: ["physics"]
 ---
 
 Advanced Quantum Mechanics with Professor Yong Hu was a fantastic and challenging course. I took it as an undergraduate, and it offers deep insights for anyone with a good grasp of introductory quantum mechanics. These are my study notes from the class. **(Note: written in Chinese)**.

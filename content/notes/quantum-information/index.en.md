@@ -4,7 +4,7 @@ date: 2024-05-30
 author: Chen Huang
 institution: Imperial College London
 institution_slug: imperial-college-london
-notetags: ["physics", "graduate", "quantum computing"]
+notetags: ["physics", "quantum computing"]
 ---
 
 Here are my notes for **Quantum Information**, a fascinating course taught by my supervisor, [Professor Myungshik Kim](https://www.imperial.ac.uk/people/m.kim).
