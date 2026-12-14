@@ -1,15 +1,13 @@
 import React from "react";
 import { graphql } from "gatsby";
-import { useTranslation, useI18next } from "gatsby-plugin-react-i18next";
+import { Link, useTranslation, useI18next } from "gatsby-plugin-react-i18next";
 
 import Layout from "@components/Layout/Layout";
 import SEO from "@components/seo";
 
-import Flex from "@common/Flex";
 import IFrame from "@common/IFrame";
 
 import SocialShareSection from "@src/components/Notes/SocialShareSection";
-import SplitLayout from "@components/common/SplitLayout";
 import ScrollExtras from "@common/ScrollExtras";
 
 import { InfoTitle, ResearchWrapper } from "./project.style";
@@ -40,9 +38,8 @@ const Research = ({ data }) => {
     <Layout>
       <SEO slug={data.markdownRemark.fields.slug} title={project.title} />
       <ResearchWrapper>
-        <Flex className="research_title" justify="space-between" align="center">
-          <h1>{project.title}</h1>
-        </Flex>
+        <Link to={`/research/#${project.area}`}>← {t("research.title")}</Link>
+        <h1>{project.title}</h1>
 
         <section className="research__info">
           <div>
@@ -65,23 +62,12 @@ const Research = ({ data }) => {
           </div>
         </section>
 
-        <SplitLayout
-          content={
-            <article
-              className="markdown-content"
-              dangerouslySetInnerHTML={{ __html: data.markdownRemark.html }}
-            />
-          }
-          aside={
-            <div>
-              <h4>{t("common.share-on")}</h4>
-              <SocialShareSection
-                baseSlugUrl={baseSlugUrl}
-                title={project.title}
-              />
-            </div>
-          }
+        <article
+          className="markdown-content"
+          dangerouslySetInnerHTML={{ __html: data.markdownRemark.html }}
         />
+        <h4>{t("common.share-on")}</h4>
+        <SocialShareSection baseSlugUrl={baseSlugUrl} title={project.title} />
       </ResearchWrapper>
 
       <ScrollExtras />
@@ -100,6 +86,7 @@ export const query = graphql`
         slug
       }
       frontmatter {
+        area
         iframe
         title
         info {

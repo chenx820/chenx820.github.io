@@ -25,11 +25,11 @@ const RootWrapper = styled(Wrapper)`
   min-height: calc(100vh - 125px);
 
   @media ${(props) => props.theme.media.tablet} {
-    margin-top: 50px;
+    margin-top: 56px;
   }
 `;
 
-const Layout = ({ children, darkHero = false }) => {
+const Layout = ({ children }) => {
   const [theme, toggleTheme, toggleRef] = useDarkMode();
 
   let currentTheme = theme === "light" ? themelight : themedark;
@@ -43,7 +43,7 @@ const Layout = ({ children, darkHero = false }) => {
         <GlobalStyle />
 
         <ThemeToggleContext.Provider value={{ theme, toggleTheme, toggleRef }}>
-          <Navbar darkHero={darkHero} />
+          <Navbar />
         </ThemeToggleContext.Provider>
 
         <RootWrapper>{children}</RootWrapper>
@@ -55,7 +55,6 @@ const Layout = ({ children, darkHero = false }) => {
 
 Layout.propTypes = {
   children: PropTypes.node.isRequired,
-  darkHero: PropTypes.bool,
 };
 
 export default Layout;

@@ -21,37 +21,22 @@
         "close-menu": "Close menu"
     },
     "home": {
-        "greeting": "Hello, I'm",
-        "title": "Chen Huang",
-        "subtitle": "Exploring the Quantum World",
-        "resume": "Download Resume",
-        "word-cloud-label": "Research word cloud",
-        "words": [
-            "Chen Huang",
-            "quantum computing",
-            "compilation",
-            "neutral atoms",
-            "trapped ions",
-            "semiconductor quantum dots",
-            "quantum circuits",
-            "quantum information",
-            "charge noise",
-            "quantum control",
-            "optical tweezers",
-            "scheduling",
-            "routing",
-            "spin qubits",
-            "quantum optics",
-            "zoned architecture"
-        ]
+        "other-name": "黄晨",
+        "focus": "My research focuses on quantum compilation and quantum computer architecture, particularly hardware–software co-design for neutral-atom systems. I worked in <lab>LIANG LAB</lab> under the supervision of Prof. Zhiding Liang.",
+        "background": "I earned a B.S. in physics from HUST and an M.S. in physics from Imperial College London. My hands-on experience spans the quantum computing stack, from device characterization to compiler design. I’ve measured charge noise in silicon quantum dots, written Python tools to control lab instruments, and automated calibration for trapped-ion systems.",
+        "news": "News",
+        "all-news": "All news",
+        "selected": "Selected publications",
+        "all": "View all",
+        "interests": "Research interests"
     },
     "about": {
         "title": "About Me",
         "bio": "<p>Hi, I'm Chen, a PhD student in Computer Science and Engineering at <cuhk><strong>The Chinese University of Hong Kong (CUHK)</strong></cuhk>. My research focuses on quantum compilation for neutral-atom systems and hardware-software co-design.<br/><br/>I am interested in advancing quantum computing through both theory and experiment. My training in physics has provided me with a strong theoretical foundation and hands-on experience with neutral atoms, trapped ions, and semiconductor qubits.</p>",
         "news": [
-            "2026-11-02 A first-author paper was accepted by HPCA 2027!", 
-            "2026-08-01 I started my PhD at CUHK CSE!",
-            "2026-05-21 A first-author paper was accepted by IEEE Transactions on Quantum Engineering (TQE)!",
+            "2026-11-02 My first-author paper BRIDGE was accepted at HPCA 2027.",
+            "2026-08-01 I started my PhD in Computer Science and Engineering at CUHK.",
+            "2026-05-21 My first-author paper ZAP was accepted by IEEE Transactions on Quantum Engineering.",
             "2026-02-24 A co-first-author paper was accepted by DAC 2026!",
             "2026-02-02 I started my research assistantship at CUHK CSE.",
             "2026-01-26 I received the official PhD offer from CUHK CSE. Next stop, Hong Kong!",
@@ -65,10 +50,58 @@
         "read-more": "Read More",
         "abstract": "Abstract",
         "collaborators": "Collaborators",
-        "links": "Links & Resources"
+        "links": "Links & Resources",
+        "current": "Current research",
+        "past": "Past research",
+        "thesis": "Master’s thesis",
+        "viva": "Viva slides",
+        "slides": "Presentation",
+        "papers": "Related papers",
+        "keywords": "Research keywords",
+        "atoms": {
+            "label": "Neutral atoms",
+            "title": "Quantum compilation for neutral-atom systems",
+            "context": "Compiler and hardware co-design",
+            "description": "On neutral-atom processors, bringing two qubits together can cost more time than the gate itself. I design compilers that choose where to place atoms, when to move them and which gates to run in parallel. My work also explores using a second atomic species to connect distant qubits.",
+            "alt": "Storage and entanglement zones in a neutral-atom array",
+            "words": [
+                "quantum compilation",
+                "neutral atoms",
+                "optical tweezers",
+                "routing",
+                "scheduling"
+            ]
+        },
+        "dots": {
+            "label": "Semiconductor qubits",
+            "title": "Charge noise in semiconductor spin qubits",
+            "context": "Imperial College London · Master’s research · 2024–2025",
+            "description": "I studied how charge fluctuations affect silicon quantum dots. I measured current through the dots as I varied gate voltages, then analyzed fluctuations over time to characterize the noise spectrum.",
+            "alt": "Coulomb diamonds measured in a silicon quantum dot",
+            "words": [
+                "spin qubits",
+                "charge noise",
+                "quantum dots"
+            ]
+        },
+        "ions": {
+            "label": "Trapped ions",
+            "title": "Automatic calibration for trapped-ion systems",
+            "context": "Baidu Research · Research internship · 2023",
+            "description": "Trapped-ion gates rely on the collective motion of ions in a chain. At Baidu Research, I developed a framework to automate the calibration of vibrational mode frequencies and the coupling between ions and these modes.",
+            "alt": "Phonon frequency calibration using a resonance scan",
+            "words": [
+                "trapped ions",
+                "quantum control",
+                "phonon modes"
+            ]
+        }
     },
     "patents": {
         "title": "Patents",
+        "filter": "Filter patents by status",
+        "figure": "Figure {{number}} in the patent",
+        "application-pdf": "Application PDF",
         "see-patent": "See Patent",
         "inventors": "Inventors"
     },

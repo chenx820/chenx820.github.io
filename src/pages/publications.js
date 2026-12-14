@@ -64,10 +64,14 @@ export const query = graphql`
       nodes {
         id
         title
-        date(formatString: "MMMM DD, YYYY", locale: "en")
+        date(formatString: "MMM D, YYYY", locale: "en")
         number
         status
         inventor
+        summary
+        figurePage
+        figureNumber
+        applicationPdf
         links {
           src
           file
@@ -82,6 +86,10 @@ export const query = graphql`
         number
         status
         inventor
+        summary
+        figurePage
+        figureNumber
+        applicationPdf
         links {
           src
           file

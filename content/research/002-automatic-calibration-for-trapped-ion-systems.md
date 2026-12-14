@@ -1,8 +1,9 @@
 ---
+area: ions
 title: Automatic calibration for trapped-ion systems
 excerpt: Quantum operations with multiple trapped-ions rely on the collective vibrational modes of the ion chain, known as phonons. Critical parameters such as ion positions, phonon frequencies, and the strength of ion-phonon interactions are closely related to the structure of the ion trap chip, the surrounding environment, and the configuration of the trapping potential. To achieve high-performance trapped-ion quantum computing, precise calibration of system parameters is essential.
 
-iframe: //chenx820.github.io/research/baidu_calibration_20230831.pdf
+iframe: /research/baidu_calibration_20230831.pdf
 
 info:
   abstract: The key advantages of trapped-ion quantum computing include long quantum coherence times, high-precision single-qubit and two-qubit operations, and high-fidelity operations between any two qubits within the system. In trapped-ion quantum computing, single-qubit operations typically involve transitions between internal energy levels of the ions, which can be achieved by addressing the target ion with laser pulses. However, multi-qubit operations rely on the collective vibrational modes of the ion chain, known as phonons. Critical parameters such as ion positions, phonon frequencies, and the strength of ion-phonon interactions are closely related to the structure of the ion trap chip, the surrounding environment, and the configuration of the trapping potential. To achieve high-performance trapped-ion quantum computing, precise calibration of system parameters is essential.
@@ -63,20 +64,8 @@ By addressing these challenges, our proposed calibration protocol significantly 
 
 We propose a rapid and efficient calibration protocol for experimental parameters in trapped-ion systems, which enables high-precision calibration of ion-qubit positions, laser intensity, phonon frequencies, and ion-phonon coupling strength. This approach streamlines experimental workflows and enhances the execution precision of trapped-ion quantum computing. Specifically, our protocol follows a structured calibration sequence, starting from ion-qubit positioning and laser amplitude calibration, proceeding to phonon frequency calibration, and finally tuning the ion-phonon coupling strength. This structured approach ensures that the error in each calibration step remains minimal, thereby guaranteeing the accuracy of experimental parameters and providing technical support for the implementation of trapped-ion quantum hardware platforms.
 
-## Physics process
+## Mode frequencies and coupling strengths
 
-### Vibration mode
+Scanning the laser frequency and tracking the ion populations over time reveals resonance peaks associated with the chain’s vibrational modes. Once the mode frequencies are known, the next step is to estimate how strongly each ion couples to each mode.
 
-### Two-level approximation and Raman process
-
-### Single-qubit gates
-
-### Two-qubit gates
-
-## Calibration
-
-### Motivation
-
-### Calibration of phonon frequency
-
-### Calibration of Lamb-Dicke parameters
+[View the frequency scan in the presentation](/research/baidu_calibration_20230831.pdf#page=18)

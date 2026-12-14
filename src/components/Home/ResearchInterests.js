@@ -1,106 +1,66 @@
-import React, { useState } from "react";
-import styled, { keyframes } from "styled-components";
-import { useTranslation } from "gatsby-plugin-react-i18next";
+import React from "react";
+import styled from "styled-components";
+import { Link, useTranslation } from "gatsby-plugin-react-i18next";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import { areas } from "../Research/areas";
+import { SectionHeading } from "./Home.style";
 
-const appear = keyframes`from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); }`;
-const Interests = styled.div`
-  margin-top: 26px;
-  .topics {
+const Topics = styled.section`
+  margin-top: 30px;
+  ul {
     display: flex;
+    align-items: baseline;
     flex-wrap: wrap;
-    gap: 8px 20px;
+    gap: 10px 28px;
+    margin: 17px 0 0;
+    font: 700 1.06rem/1.5 ${(p) => p.theme.secondaryFontFamily};
   }
-  button {
-    position: relative;
-    padding: 6px 0;
-    border: 0;
-    background: none;
-    color: ${({ theme }) => theme.textColor};
-    font: 14px/1.5 ${({ theme }) => theme.typewriter};
-    cursor: pointer;
+  li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
   }
-  button::after {
+  li a::before {
     content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 1px;
-    width: 100%;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.25s;
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #eca333;
   }
-  button:hover::after,
-  button[aria-pressed="true"]::after {
-    transform: scaleX(1);
+  li:nth-child(2) a::before {
+    background: ${(p) => p.theme.pastelPurple};
   }
-  button[aria-pressed="true"] {
-    color: ${({ theme }) => theme.primaryTextColor};
+  li:nth-child(3) a::before {
+    background: #72b4d2;
   }
-  .description {
-    min-height: 4.5em;
-    margin-top: 12px;
-    max-width: 440px;
-  }
-  p {
-    font-size: 14px;
-    line-height: 1.6;
-    opacity: 0.75;
-    animation: ${appear} 0.25s ease-out;
+  @media (max-width: 600px) {
+    margin-top: 20px;
+    ul {
+      font-size: 0.96rem;
+      flex-direction: column;
+      gap: 8px;
+    }
   }
 `;
 export default function ResearchInterests() {
-  const { i18n } = useTranslation();
-  const zh = i18n.language.startsWith("zh");
-  const [active, setActive] = useState(0);
-  const topics = zh
-    ? [
-        ["quantum computing", "从量子态的演化，到实际可运行的计算。"],
-        [
-          "compilation",
-          "如何把量子线路映射到真实硬件？这是我在中性原子系统中关注的问题。",
-        ],
-        [
-          "quantum systems",
-          "中性原子、离子阱、半导体量子比特——不同的物理系统，共同的计算问题。",
-        ],
-      ]
-    : [
-        [
-          "quantum computing",
-          "From the evolution of a quantum state to a computation we can actually run.",
-        ],
-        [
-          "compilation",
-          "How do we map a quantum circuit onto real hardware? I explore this question with neutral atoms.",
-        ],
-        [
-          "quantum systems",
-          "Neutral atoms, trapped ions, semiconductor qubits. Different physics, shared computational questions.",
-        ],
-      ];
+  const { t } = useTranslation();
   return (
-    <Interests>
-      <div
-        className="topics"
-        role="group"
-        aria-label={zh ? "研究兴趣" : "Research interests"}
-      >
-        {topics.map(([label], index) => (
-          <button
-            type="button"
-            key={label}
-            aria-pressed={index === active}
-            onClick={() => setActive(index)}
-          >
-            {label}
-          </button>
+    <Topics id="research">
+      <SectionHeading>
+        <h2>{t("home.interests")}</h2>
+        <Link to="/research/">
+          {t("research.title")} <FontAwesomeIcon icon={faArrowRight} />
+        </Link>
+      </SectionHeading>
+      <ul>
+        {areas.map(({ id }) => (
+          <li key={id}>
+            <Link to={`/research/#${id}`}>{t(`research.${id}.label`)}</Link>
+          </li>
         ))}
-      </div>
-      <div className="description" aria-live="polite">
-        <p key={`${i18n.language}-${active}`}>{topics[active][1]}</p>
-      </div>
-    </Interests>
+      </ul>
+    </Topics>
   );
 }

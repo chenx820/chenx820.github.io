@@ -21,8 +21,8 @@
     "figure": "zap",
     "summary": "ZAP divides an atom array into zones and schedules atom movement and gates together to limit crosstalk.",
     "summaryZh": "ZAP 将原子阵列划分为不同功能区，协同调度原子搬运和量子门操作，减少串扰。",
-    "figureNumber": 4,
-    "figureSource": "/research/zap_tqe_2026.pdf#page=9"
+    "figureNumber": 1,
+    "figureSource": "/research/zap_tqe_2026.pdf#page=3"
   },
   {
     "kind": "conference",

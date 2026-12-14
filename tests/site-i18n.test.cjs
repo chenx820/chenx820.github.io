@@ -46,7 +46,12 @@ test("translations cover the same keys and interpolation variables", () => {
     en.about.news.map((x) => x.slice(0, 10)),
     zh.about.news.map((x) => x.slice(0, 10)),
   );
-  assert.equal(en.home.words.length, zh.home.words.length);
+  for (const area of ["atoms", "dots", "ions"]) {
+    assert.equal(
+      en.research[area].words.length,
+      zh.research[area].words.length,
+    );
+  }
 });
 
 test("patent records retain matching identifiers, dates, statuses and files", () => {
@@ -61,11 +66,40 @@ test("patent records retain matching identifiers, dates, statuses and files", ()
     assert.equal(b[i].date, p.date, p.number);
     assert.equal(b[i].status, statuses[p.status], p.number);
     assert.equal(b[i].links.file, p.links.file, p.number);
+    assert.equal(b[i].figureNumber, p.figureNumber, p.number);
+    assert.equal(b[i].figurePage, p.figurePage, p.number);
+    assert.equal(b[i].applicationPdf, p.applicationPdf, p.number);
   });
 });
 
 for (const language of ["en", "zh"]) {
   const prefix = language === "zh" ? "/zh" : "";
+  test(`${language}: patent rows link to their drawings and source pages`, () => {
+    const patents = require(
+      `../content/json/patents${language === "zh" ? "_zh" : ""}.json`,
+    );
+    const page = html(`${prefix}/publications/`);
+    assert.equal(page("#patents article").length, patents.length);
+    for (const patent of patents) {
+      const row = page(`#patents #${patent.number}`);
+      const image = `/patents/${patent.number}.jpg`;
+      assert.ok(fs.existsSync(path.join(root, "public", image)));
+      assert.ok(fs.existsSync(path.join(root, "public", patent.links.file)));
+      assert.equal(row.find("button img").attr("src"), image);
+      assert.equal(row.find("dialog img").attr("src"), image);
+      assert.equal(
+        row.find("dialog a").first().attr("href"),
+        `${patent.links.file}#page=${patent.figurePage}`,
+      );
+      assert.equal(row.find("h3 a").attr("href"), patent.links.src);
+      assert.ok(row.find("h3").text().includes(patent.status));
+      assert.ok(row.text().includes(patent.summary));
+      assert.equal(
+        row.find(".authors strong").text(),
+        language === "zh" ? "黄晨" : "Chen Huang",
+      );
+    }
+  });
   const notes = fs
     .readdirSync(path.join(root, "content/notes"))
     .map(
@@ -93,10 +127,8 @@ for (const language of ["en", "zh"]) {
         expected.map((n) => n.title).sort(),
       );
       const page = html(route);
-      assert.ok(page("h1").text().includes(labels[language]));
-      const active = page('a[aria-selected="true"]');
-      assert.equal(active.text(), `${labels[language]}, ${expected.length}`);
-      assert.equal(active.attr("href"), `${prefix}/notes/`);
+      assert.equal(page("h1").text(), `${labels[language]}${expected.length}`);
+      assert.ok(page(`main a[href="${prefix}/notes/"]`).length > 0);
     });
   }
 
@@ -158,10 +190,11 @@ for (const language of ["en", "zh"]) {
 test("Chinese note dates and publication statuses are localized", () => {
   const page = html("/zh/notes/");
   assert.match(
-    page('span[aria-label^="发布日期"]').first().text(),
+    page('time[aria-label^="发布日期"]').first().text(),
     /\d{4}年\d{1,2}月\d{1,2}日/,
   );
   const publications = html("/zh/publications/");
-  assert.ok(publications("body").text().includes("已接收"));
+  assert.ok(publications('h2 span[title*="已接收"]').length > 0);
+  assert.equal(publications('h2 span[title*="Accepted"]').length, 0);
   assert.ok(!publications("body").text().includes("Accepted"));
 });

@@ -8,7 +8,7 @@ const meta = {
 };
 
 const social = {
-  siteLogo: `src/static/logo.svg`,
+  siteLogo: `src/static/chen-orange.svg`,
   siteBanner: `${meta.siteUrl}/images/social-banner.jpg`,
 };
 

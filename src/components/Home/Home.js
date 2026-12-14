@@ -1,57 +1,49 @@
 import React from "react";
+import { Link, useI18next, useTranslation } from "gatsby-plugin-react-i18next";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
+import About from "../About/About";
+import News from "../About/News";
+import ResearchInterests from "./ResearchInterests";
+import { Badge } from "../Publications/PaperList.style";
+import { HomeWrapper, SectionHeading, SelectedPaper } from "./Home.style";
 
-import { useTranslation } from "gatsby-plugin-react-i18next";
-
-import ResearchWordCloud from "./ResearchWordCloud";
-import { HomeWrapper, Intro } from "./Home.style";
-
-import IconLink from "@common/IconLink";
-import Button from "@common/Button";
-
-const Home = () => {
+const Home = ({ papers, portrait }) => {
   const { t } = useTranslation();
+  const { language } = useI18next();
   return (
     <HomeWrapper id="home">
-      <Intro>
-        <ResearchWordCloud />
-
-        <div className="home__CTA">
-          <Button
-            className="cta"
-            target="_blank"
-            rel="noopener noreferrer"
-            as="a"
-            href="/CV_ChenHuang.pdf"
-          >
-            {t("home.resume")}
-          </Button>
-
-          <div className="home__social">
-            <IconLink
-              label="github"
-              icon={["fab", "github"]}
-              href="//github.com/chenx820"
-            />
-            <IconLink
-              label={t("common.email")}
-              icon={["fas", "envelope"]}
-              href="mailto:chen.huang678@gmail.com"
-            />
-            <IconLink
-              label="linkedin"
-              icon={["fab", "linkedin"]}
-              href="//linkedin.com/in/chen-huang-820x/"
-            />
-            <IconLink
-              label="google scholar"
-              icon={["fab", "google-scholar"]}
-              href="//scholar.google.com/citations?user=3hd6xq4AAAAJ"
-            />
-          </div>
-        </div>
-      </Intro>
+      <About portrait={portrait} />
+      <News />
+      <section>
+        <SectionHeading>
+          <h2>{t("home.selected")}</h2>
+          <Link to="/publications/">
+            {t("home.all")} <FontAwesomeIcon icon={faArrowRight} />
+          </Link>
+        </SectionHeading>
+        {papers.map((paper) => {
+          const to = `/publications/#${paper.figure}`;
+          return (
+            <SelectedPaper key={paper.figure}>
+              <Link to={to} tabIndex={-1} aria-hidden="true">
+                <img src={`/publications/${paper.figure}.webp`} alt="" />
+              </Link>
+              <div>
+                <h3>
+                  <Link to={to}>{paper.title}</Link>{" "}
+                  <Badge>
+                    {paper.shortVenue} {paper.year}
+                  </Badge>
+                </h3>
+                <p>{language === "zh" ? paper.summaryZh : paper.summary}</p>
+              </div>
+            </SelectedPaper>
+          );
+        })}
+      </section>
+      <ResearchInterests />
     </HomeWrapper>
   );
 };
-
 export default Home;

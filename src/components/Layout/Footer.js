@@ -1,25 +1,48 @@
 import React from "react";
 import styled from "styled-components";
-import { Link, useTranslation } from "gatsby-plugin-react-i18next";
+import { useI18next, useTranslation } from "gatsby-plugin-react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Wrapper from "@common/Wrapper";
+import NavLinks from "./Navbar/NavLinks";
 
-import logo from "@src/static/logo.svg";
+import logo from "@src/static/chen-orange.svg";
 
 const FooterWrapper = styled.footer`
   width: 100%;
   padding: 24px 10px;
-  background: ${(p) => p.theme.primaryColor};
+  border-top: 1px solid ${(p) => p.theme.borderColor};
+`;
+
+const HomeFooter = styled(Wrapper)`
+  max-width: 940px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: ${(p) => p.theme.mutedColor};
+  font: 0.94rem ${(p) => p.theme.secondaryFontFamily};
+  a {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  a:first-letter {
+    text-transform: uppercase;
+  }
+  @media ${(p) => p.theme.media.mobile} {
+    font-size: 0.82rem;
+  }
 `;
 
 const FooterInner = styled.div`
+  max-width: 940px;
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
 
-  @media ${(p) => p.theme.media.mobile} {
+  @media ${(p) => p.theme.media.desktop} {
     flex-direction: column;
     text-align: center;
   }
@@ -37,11 +60,13 @@ const FooterBrand = styled.div`
   p {
     margin: 0;
     font-size: 0.9rem;
-    color: ${(p) => p.theme.dark ? p.theme.bgColor : p.theme.onPrimaryColor};
+    color: ${(p) => p.theme.primaryTextColor};
   }
 `;
 
 const FooterNav = styled.nav`
+  justify-content: center;
+  text-transform: capitalize;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -50,7 +75,7 @@ const FooterNav = styled.nav`
   a {
     font-size: 0.9rem;
     font-weight: 600;
-    color: ${(p) => p.theme.dark ? p.theme.bgColor : p.theme.onPrimaryColor};
+    color: ${(p) => p.theme.primaryTextColor};
     text-decoration: none;
     opacity: 0.9;
 
@@ -68,9 +93,11 @@ const FooterSocial = styled.div`
 
   a {
     font-size: 1.15rem;
-    color: ${(p) => p.theme.dark ? p.theme.bgColor : p.theme.onPrimaryColor};
+    color: ${(p) => p.theme.primaryTextColor};
     opacity: 0.9;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
 
     &:hover {
       opacity: 1;
@@ -81,10 +108,23 @@ const FooterSocial = styled.div`
 
 const Footer = () => {
   const { t } = useTranslation();
+  const { originalPath } = useI18next();
+  if (originalPath === "/") {
+    return (
+      <FooterWrapper>
+        <HomeFooter as="div">
+          <span>
+            {t("footer.copyright", { year: new Date().getFullYear() })}
+          </span>
+          <a href="#home">{t("nav.back-to-top")} ↑</a>
+        </HomeFooter>
+      </FooterWrapper>
+    );
+  }
 
   return (
     <FooterWrapper>
-      <Wrapper>
+      <Wrapper as="div">
         <FooterInner>
           <FooterBrand>
             <img width="35px" src={logo} alt="" />
@@ -92,10 +132,7 @@ const Footer = () => {
           </FooterBrand>
 
           <FooterNav>
-            <Link to="/">{t("nav.home")}</Link>
-            <Link to="/publications">{t("nav.publications")}</Link>
-            <Link to="/notes">{t("nav.notes")}</Link>
-            <Link to="/gallery">{t("nav.gallery")}</Link>
+            <NavLinks />
           </FooterNav>
 
           <FooterSocial>
@@ -107,7 +144,10 @@ const Footer = () => {
             >
               <FontAwesomeIcon icon={["fab", "github"]} />
             </a>
-            <a href="mailto:chen.huang678@gmail.com" aria-label={t("common.email")}>
+            <a
+              href="mailto:chen.huang678@gmail.com"
+              aria-label={t("common.email")}
+            >
               <FontAwesomeIcon icon={["fas", "envelope"]} />
             </a>
             <a

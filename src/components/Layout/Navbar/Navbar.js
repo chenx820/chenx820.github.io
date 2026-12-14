@@ -1,55 +1,56 @@
-import React, { useState, useEffect } from "react";
-import { ThemeProvider, useTheme } from "styled-components";
-import { themedark } from "../theme";
+import React, { useRef, useState } from "react";
+import { Link, useTranslation } from "gatsby-plugin-react-i18next";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { NavWrapper, NavContent } from "./Navbar.style";
+import NavLinks from "./NavLinks";
+import LanguageSwitch from "@common/LanguageSwitch";
+import ToggleSwitch from "@common/ToggleSwitch";
+import logo from "@src/static/chen-orange.svg";
 
-import { NavContent, NavWrapper } from "./Navbar.style";
-
-import NavDesktop from "./NavDesktop";
-import NavMobile from "./NavMobile";
-
-import { Visible } from "react-grid-system";
-
-const Navbar = ({ darkHero = false }) => {
-  const theme = useTheme();
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [overHero, setOverHero] = useState(darkHero);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop =
-        window.pageYOffset || document.documentElement.scrollTop;
-      setIsScrolled(scrollTop > 50);
-      setOverHero(
-        darkHero &&
-          document.getElementById("home")?.getBoundingClientRect().bottom > 60,
-      );
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
-    };
-  }, [darkHero]);
-
+const Navbar = () => {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const close = () => setOpen(false);
   return (
-    <ThemeProvider theme={overHero ? themedark : theme}>
-      <header>
-        <NavWrapper isScrolled={isScrolled} $overHero={overHero}>
-          <NavContent as="div">
-            <Visible md lg xl>
-              <NavDesktop />
-            </Visible>
-          </NavContent>
-        </NavWrapper>
-        <Visible xs sm>
-          <NavMobile />
-        </Visible>
-      </header>
-    </ThemeProvider>
+    <NavWrapper
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) close();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          close();
+          toggle.current.focus();
+        }
+      }}
+    >
+      <NavContent>
+        <Link
+          className="logo"
+          to="/"
+          onClick={close}
+          aria-label={t("global.name")}
+        >
+          <img src={logo} width="32" height="32" alt="" />
+        </Link>
+        <button
+          type="button"
+          className="menu"
+          ref={toggle}
+          aria-label={t(open ? "nav.close-menu" : "nav.open-menu")}
+          aria-expanded={open}
+          aria-controls="main-nav"
+          onClick={() => setOpen(!open)}
+        >
+          <FontAwesomeIcon icon={open ? "times" : "bars"} />
+        </button>
+        <nav id="main-nav" data-open={open}>
+          <NavLinks onNavigate={close} />
+        </nav>
+        <LanguageSwitch />
+        <ToggleSwitch />
+      </NavContent>
+    </NavWrapper>
   );
 };
-
 export default Navbar;

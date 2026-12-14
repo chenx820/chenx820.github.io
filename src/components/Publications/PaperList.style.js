@@ -136,17 +136,17 @@ export const Paper = styled.article`
     border-top: 1px solid ${(p) => p.theme.borderColor};
   }
 
-  h2 {
+  > div > :is(h2, h3) {
     text-wrap: balance;
     font-size: 1.05rem;
     letter-spacing: -0.018em;
     line-height: 1.5;
     margin: 0;
   }
-  h2 a {
+  > div > :is(h2, h3) a {
     color: inherit;
   }
-  h2 a:hover {
+  > div > :is(h2, h3) a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -178,14 +178,14 @@ export const Paper = styled.article`
   }
   @media ${(p) => p.theme.media.tablet} {
     gap: 16px;
-    h2 {
+    > div > :is(h2, h3) {
       font-size: 1rem;
     }
   }
   @media (max-width: 620px) {
     display: block;
     padding: 20px 0;
-    h2 {
+    > div > :is(h2, h3) {
       display: flow-root;
       text-wrap: pretty;
       font-size: 0.94rem;
@@ -320,9 +320,14 @@ export const Resources = styled.div`
     cursor: pointer;
     font: inherit;
   }
-  span {
+  span,
+  time {
     font-weight: 400;
     color: ${(p) => p.theme.mutedColor};
+  }
+  time {
+    font-size: 0.94em;
+    font-variant-numeric: tabular-nums;
   }
   svg {
     font-size: 0.86em;

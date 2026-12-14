@@ -3,7 +3,6 @@ import { useI18next, useTranslation } from "gatsby-plugin-react-i18next";
 import styled from "styled-components";
 import { graphql, useStaticQuery } from "gatsby";
 
-import Button from "@common/Button";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowUpRightFromSquare,
@@ -34,14 +33,20 @@ const PublicationsWrapper = styled.section`
 `;
 
 const PublicationSection = styled.section`
-  margin-bottom: 72px;
+  & + & {
+    /* Keep section headings below the fixed navbar on direct hash links. */
+    padding-top: 80px;
+  }
+  &:last-child {
+    margin-bottom: 72px;
+  }
 `;
 
 const SectionHeading = styled.h2`
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 28px;
+  margin: 0 0 14px;
   font-size: 1.35rem;
 
   &:after {
@@ -50,67 +55,6 @@ const SectionHeading = styled.h2`
     height: 1px;
     background: ${(props) =>
       props.theme.dark ? "rgba(255, 255, 255, 0.16)" : "#dfe4f2"};
-  }
-`;
-
-const Metadata = styled.p`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  color: ${(props) => props.theme.textColor};
-
-  span:not(:last-child):after {
-    content: "/";
-    margin-left: 8px;
-    color: ${(props) => props.theme.primaryTextColor};
-  }
-`;
-
-const LinkRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-`;
-
-const PublicationLinkButton = styled(Button)`
-  padding: 8px 10px;
-  font-size: 11px;
-  line-height: 1;
-`;
-
-const PatentGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-
-  @media ${(props) => props.theme.media.fablet} {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const PatentCard = styled.article`
-  display: grid;
-  gap: 14px;
-  align-content: start;
-  min-height: 260px;
-  padding: 28px;
-  border: 1px solid ${(props) => (props.theme.dark ? "#333333" : "#eef1f8")};
-  border-radius: 10px;
-  background: ${(props) => props.theme.secondaryColor};
-  box-shadow: ${(props) => props.theme.shadowSmall};
-
-  h3 {
-    margin-top: 0;
-    font-size: 1rem;
-  }
-`;
-
-const PeopleLine = styled.p`
-  color: ${(props) => props.theme.textColor};
-
-  strong {
-    font-weight: 700;
   }
 `;
 
@@ -189,18 +133,6 @@ const BibtexButton = ({ paper }) => {
   );
 };
 
-const highlightOwnName = (people) => {
-  if (!people) {
-    return null;
-  }
-
-  return people
-    .split(/(Chen Huang)/g)
-    .map((part, index) =>
-      part === "Chen Huang" ? <strong key={index}>{part}</strong> : part,
-    );
-};
-
 const markers = {
   equal: "M13 6v14M8 11h10",
   corresponding: "M13 6v14M7 9.5l12 7M7 16.5l12-7",
@@ -228,7 +160,7 @@ const AuthorLegend = () => {
   );
 };
 
-const Authors = ({ authors }) => {
+const Authors = ({ authors, label }) => {
   const { avatar } = useStaticQuery(graphql`
     query PublicationAvatar {
       avatar: file(
@@ -244,15 +176,16 @@ const Authors = ({ authors }) => {
     }
   `);
   const { t } = useTranslation();
+  const separator = authors.includes("、") ? "、" : ", ";
   return (
-    <p className="authors">
-      {authors.split(", ").map((author, i) => {
+    <p className="authors" aria-label={label}>
+      {authors.split(separator).map((author, i) => {
         const name = author.replace(/[†*]+$/, "");
         return (
           <React.Fragment key={author}>
-            {i > 0 && ", "}
+            {i > 0 && separator}
             <span>
-              {name === "Chen Huang" ? (
+              {name === "Chen Huang" || name === "黄晨" ? (
                 <strong>
                   <img
                     src={avatar.childImageSharp.resize.src}
@@ -280,15 +213,14 @@ const Authors = ({ authors }) => {
   );
 };
 
-const Figure = ({ paper }) => {
+const Figure = ({ title, image, source, caption }) => {
   const { t } = useTranslation();
   const dialog = useRef(null);
-  const image = `/publications/${paper.figure}.webp`;
   return (
     <>
       <FigureButton
         type="button"
-        aria-label={`${t("publications.expand")} — ${paper.title}`}
+        aria-label={`${t("publications.expand")} — ${title}`}
         onClick={() => dialog.current.showModal()}
       >
         <img src={image} alt="" />
@@ -296,7 +228,7 @@ const Figure = ({ paper }) => {
       </FigureButton>
       <Preview
         ref={dialog}
-        aria-label={paper.title}
+        aria-label={title}
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current.close();
         }}
@@ -308,15 +240,11 @@ const Figure = ({ paper }) => {
         >
           ×
         </button>
-        <h3>{paper.title}</h3>
-        <img src={image} alt={paper.title} />
+        <h3>{title}</h3>
+        <img src={image} alt={title} />
         <footer>
-          <a
-            href={paper.figureSource}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {t("publications.figure", { number: paper.figureNumber })}{" "}
+          <a href={source} target="_blank" rel="noopener noreferrer">
+            {caption}{" "}
             <FontAwesomeIcon size="xs" icon={faArrowUpRightFromSquare} />
           </a>
           <a href={image} target="_blank" rel="noopener noreferrer">
@@ -341,8 +269,15 @@ const PaperEntry = ({ paper }) => {
     .filter(Boolean)
     .join(" · ");
   return (
-    <Paper>
-      {paper.figure && <Figure paper={paper} />}
+    <Paper id={paper.figure}>
+      {paper.figure && (
+        <Figure
+          title={paper.title}
+          image={`/publications/${paper.figure}.webp`}
+          source={paper.figureSource}
+          caption={t("publications.figure", { number: paper.figureNumber })}
+        />
+      )}
       <div style={!paper.figure ? { gridColumn: "1 / -1" } : undefined}>
         <h2>
           {links?.length ? (
@@ -386,37 +321,93 @@ const PaperEntry = ({ paper }) => {
 
 const PatentEntry = ({ patent }) => {
   const { t } = useTranslation();
+  const {
+    title,
+    number,
+    status,
+    inventor,
+    date,
+    links,
+    figurePage,
+    figureNumber,
+  } = patent;
+  const hasFigure = figurePage && links.file;
+  return (
+    <Paper id={number}>
+      {hasFigure && (
+        <Figure
+          title={title}
+          image={`/patents/${number}.jpg`}
+          source={`${links.file}#page=${figurePage}`}
+          caption={t("patents.figure", { number: figureNumber })}
+        />
+      )}
+      <div style={!hasFigure ? { gridColumn: "1 / -1" } : undefined}>
+        <h3>
+          <a href={links.src} target="_blank" rel="noopener noreferrer">
+            {title}
+          </a>{" "}
+          <Badge>{status}</Badge>
+        </h3>
+        <Authors authors={inventor} label={t("patents.inventors")} />
+        <Resources>
+          <a
+            href={links.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Google Patents"
+          >
+            <FontAwesomeIcon icon={faFileLines} />
+            {number}
+          </a>
+          {links.file && (
+            <>
+              <span aria-hidden="true">/</span>
+              <a href={links.file} target="_blank" rel="noopener noreferrer">
+                <FontAwesomeIcon icon={faFilePdf} />
+                {patent.applicationPdf ? t("patents.application-pdf") : "PDF"}
+              </a>
+            </>
+          )}
+          <time>{date}</time>
+        </Resources>
+        {patent.summary && <p>{patent.summary}</p>}
+      </div>
+    </Paper>
+  );
+};
+
+const PatentList = ({ patents }) => {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState("");
+  const groups = new Map([["", patents]]);
+  for (const patent of patents) {
+    if (!groups.has(patent.status)) groups.set(patent.status, []);
+    groups.get(patent.status).push(patent);
+  }
 
   return (
-    <PatentCard>
-      <LinkRow>
-        <PublicationLinkButton as="a" href={patent.links.src} target="__blank">
-          {t("patents.see-patent")}
-        </PublicationLinkButton>
-        {patent.links.file && (
-          <PublicationLinkButton
-            as="a"
-            href={patent.links.file}
-            target="__blank"
+    <PublicationSection id="patents">
+      <SectionHeading>{t("publications.patents")}</SectionHeading>
+      <Filters role="group" aria-label={t("patents.filter")}>
+        {Array.from(groups, ([key, entries]) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={status === key}
+            onClick={() => setStatus(key)}
           >
-            PDF
-          </PublicationLinkButton>
-        )}
-      </LinkRow>
-
-      <div>
-        <h3>{patent.title}</h3>
-        <Metadata>
-          <span>{patent.number}</span>
-          <span>{patent.status}</span>
-          <span>{patent.date}</span>
-        </Metadata>
+            {key || t("publications.all")}
+            <span>{entries.length}</span>
+          </button>
+        ))}
+      </Filters>
+      <div aria-live="polite">
+        {groups.get(status).map((patent) => (
+          <PatentEntry key={patent.number} patent={patent} />
+        ))}
       </div>
-
-      <PeopleLine>
-        {t("patents.inventors")}: {highlightOwnName(patent.inventor)}
-      </PeopleLine>
-    </PatentCard>
+    </PublicationSection>
   );
 };
 
@@ -469,14 +460,7 @@ const Publications = ({ papers, patents }) => {
       </PublicationSection>
 
       {patents.length > 0 && (
-        <PublicationSection>
-          <SectionHeading>{t("publications.patents")}</SectionHeading>
-          <PatentGrid>
-            {patents.map((patent) => (
-              <PatentEntry key={patent.id} patent={patent} />
-            ))}
-          </PatentGrid>
-        </PublicationSection>
+        <PatentList key={t("publications.patents")} patents={patents} />
       )}
 
       {talks.length > 0 && (

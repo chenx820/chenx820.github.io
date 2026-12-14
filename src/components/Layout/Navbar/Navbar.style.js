@@ -1,158 +1,87 @@
 import styled from "styled-components";
-import Wrapper from "@common/Wrapper";
 
-export const NavWrapper = styled.div`
+export const NavWrapper = styled.header`
   position: fixed;
+  z-index: 1000;
   top: 0;
+  inset-inline: 0;
+  background: ${(p) =>
+    p.theme.dark ? "rgba(28,32,46,.96)" : "rgba(250,252,254,.96)"};
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid ${(p) => p.theme.borderColor};
+`;
+
+export const NavContent = styled.div`
+  margin: auto;
+  width: 80%;
+  max-width: 940px;
+  height: 68px;
   display: flex;
   align-items: center;
-  height: 60px;
-  width: 100%;
-
-  background-color: ${(props) =>
-    props.$overHero
-      ? "rgba(8, 15, 30, 0.94)"
-      : props.isScrolled
-        ? props.theme.dark
-          ? "rgba(28, 32, 46, 0.88)"
-          : "rgba(250, 252, 254, 0.88)"
-        : props.theme.bgColor};
-
-  backdrop-filter: ${(props) => (props.isScrolled ? "blur(10px)" : "none")};
-  -webkit-backdrop-filter: ${(props) =>
-    props.isScrolled ? "blur(10px)" : "none"};
-
-  transition: all 0.3s ease-in-out;
-  border-bottom: 1px solid
-    ${(props) =>
-      props.$overHero ? "rgba(143, 175, 210, 0.12)" : props.theme.borderColor};
-  z-index: 1000;
-
+  gap: 24px;
+  font: 700 1rem ${(p) => p.theme.secondaryFontFamily};
   .logo {
     margin-right: auto;
+  }
+  img {
+    display: block;
+  }
+  button {
+    color: ${(p) => p.theme.textColor};
+    background: none;
+    border: 0;
     cursor: pointer;
-
-    img {
-      flex-basis: 100px;
-      max-width: 35px;
-    }
+    min-height: 36px;
+    min-width: 28px;
+    padding: 0;
   }
-
-  @media ${(props) => props.theme.media.tablet} {
-    display: none;
+  nav {
+    display: flex;
+    gap: clamp(14px, 2.2vw, 29px);
   }
-`;
-
-export const NavItems = styled.ul`
-  margin: 0;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  transition: 0.2s;
-
-  @media ${(props) => props.theme.media.tablet} {
-    padding: 0 30px;
-    position: fixed;
-    top: 60px;
-    height: 100vh;
-    flex-direction: column;
-    align-items: initial;
-
-    background-color: ${(props) => props.theme.secondaryColor};
-    border-top: 2px solid ${(props) => props.theme.primaryColor};
-    right: ${(props) => (props.isSidebarOpen ? "0px" : "-250px")} !important;
+  nav a {
+    text-transform: capitalize;
   }
-`;
-
-export const NavItem = styled.li`
-  margin-left: 30px;
-  display: inline-block;
-  text-align: center;
-
-  a {
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 6px;
-    transition:
-      text-decoration-color 0.2s,
-      color 0.2s;
+  nav a[aria-current],
+  nav a:hover {
     color: ${(p) => p.theme.textColor};
   }
-
-  a:hover {
-    text-decoration-color: currentColor;
-    cursor: pointer;
-    color: ${(p) => p.theme.primaryTextColor};
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
   }
-
-  @media ${(props) => props.theme.media.tablet} {
-    a {
-      display: block;
-      width: 100%;
-      height: 100%;
-      padding: 10px;
+  .menu {
+    display: none;
+  }
+  @media ${(p) => p.theme.media.tablet} {
+    height: 56px;
+    width: 90%;
+    gap: 12px;
+    .logo img {
+      width: 27px;
+      height: 27px;
     }
-    margin-top: 25%;
-    margin-left: 0;
-  }
-`;
-
-export const NavContent = styled(Wrapper)`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-`;
-
-export const Burger = styled.div`
-  width: 30px;
-  height: 25px;
-  transform: rotate(0deg);
-  transition: 0.5s ease-in-out;
-  display: none;
-  cursor: pointer;
-
-  span {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: ${(props) => props.theme.primaryColor};
-    border-radius: 10px;
-    transform: rotate(0deg);
-    transition: 0.25s ease-in-out;
-    opacity: 1;
-  }
-
-  & span:nth-child(1) {
-    top: 0px;
-  }
-
-  & span:nth-child(2) {
-    top: 10px;
-  }
-
-  & span:nth-child(3) {
-    top: 20px;
-  }
-
-  &.open span:nth-child(1) {
-    top: 10px;
-    transform: rotate(135deg);
-  }
-
-  &.open span:nth-child(2) {
-    opacity: 0;
-    left: -20px;
-  }
-
-  &.open span:nth-child(3) {
-    top: 10px;
-    transform: rotate(-135deg);
-  }
-
-  @media ${(props) => props.theme.media.tablet} {
-    display: block;
+    .menu {
+      display: block;
+      order: 1;
+    }
+    nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto;
+      max-height: calc(100dvh - 56px);
+      overflow: auto;
+      padding: 10px 5% 16px;
+      background: ${(p) => p.theme.bgColor};
+      border-block: 1px solid ${(p) => p.theme.borderColor};
+      box-shadow: ${(p) => p.theme.shadowSmall};
+    }
+    nav[data-open="true"] {
+      display: grid;
+      gap: 0;
+    }
+    nav a {
+      padding: 13px 0;
+    }
   }
 `;

@@ -1,43 +1,35 @@
 /// <reference types="Cypress" />
-function scrollLinks() {
-  let routes = ["home", "about", "research", "patents"];
-  cy.wrap(routes).each((route) => {
-    cy.findByText(new RegExp(route, "i"), { selector: "a" })
-      .click()
-      .hash()
-      .should("eq", "#" + route.replace(/\s/, "-"));
-  });
-}
 describe("App", () => {
   beforeEach(() => {
     cy.visit("/");
   });
 
-  it("should toggle darkmode", () => {
-    cy.findByLabelText("toggle theme")
-      .click()
-      .should(() => {
-        expect(localStorage.getItem("chenx820-theme")).to.eq("dark");
-      })
-      .click()
-      .should(() => {
-        expect(localStorage.getItem("chenx820-theme")).to.eq("light");
-      });
+  it("switches themes", () => {
+    cy.get("header button[aria-pressed]").then(($toggle) => {
+      const initial = $toggle.attr("aria-pressed");
+      cy.wrap($toggle)
+        .click()
+        .should("not.have.attr", "aria-pressed", initial)
+        .click()
+        .should("have.attr", "aria-pressed", initial);
+    });
   });
 
-  it("should navigate to sections", () => {
-    scrollLinks();
+  it("shows selected publications and expands the news", () => {
+    cy.get("#news-list li").should("have.length", 3);
+    cy.get('button[aria-controls="news-list"]').click();
+    cy.get("#news-list li").should("have.length.greaterThan", 3);
+    cy.get('h3 a[href="/publications/#bridge"]').click();
+    cy.get("#bridge").should("be.visible");
   });
 
-  it("should navigate to sections in mobile", () => {
-    cy.viewport("iphone-3");
-
-    cy.get('button[class*="NavMobilestyle__FloatingButton-"]')
-      .click({ force: true })
-      .findByText(/home/i, { selector: "a" })
-      .should("be.visible");
-
-    scrollLinks();
+  it("navigates to current and past research on mobile", () => {
+    cy.viewport(390, 844);
+    cy.get('button[aria-controls="main-nav"]').click();
+    cy.get('#main-nav a[href="/research/"]').click();
+    cy.get('#atoms a[href="/publications/#zap"]').should("exist");
+    cy.get('#dots a[href$=".pdf"]').should("have.length", 2);
+    cy.get('#ions a[href$=".pdf"]').should("have.length", 1);
   });
 
   it("should navigate to notes", () => {
