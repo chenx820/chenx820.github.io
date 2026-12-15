@@ -379,11 +379,11 @@ const PatentEntry = ({ patent }) => {
 
 const PatentList = ({ patents }) => {
   const { t } = useTranslation();
-  const [status, setStatus] = useState("");
+  const [platform, setPlatform] = useState("");
   const groups = new Map([["", patents]]);
   for (const patent of patents) {
-    if (!groups.has(patent.status)) groups.set(patent.status, []);
-    groups.get(patent.status).push(patent);
+    if (!groups.has(patent.platform)) groups.set(patent.platform, []);
+    groups.get(patent.platform).push(patent);
   }
 
   return (
@@ -394,16 +394,16 @@ const PatentList = ({ patents }) => {
           <button
             key={key}
             type="button"
-            aria-pressed={status === key}
-            onClick={() => setStatus(key)}
+            aria-pressed={platform === key}
+            onClick={() => setPlatform(key)}
           >
-            {key || t("publications.all")}
+            {key ? t(`patents.${key}`) : t("publications.all")}
             <span>{entries.length}</span>
           </button>
         ))}
       </Filters>
       <div aria-live="polite">
-        {groups.get(status).map((patent) => (
+        {groups.get(platform).map((patent) => (
           <PatentEntry key={patent.number} patent={patent} />
         ))}
       </div>

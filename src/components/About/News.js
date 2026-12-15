@@ -4,7 +4,7 @@ import { Link, useI18next, useTranslation } from "gatsby-plugin-react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { SectionHeading } from "../Home/Home.style";
-import SchoolNames from "@common/SchoolNames";
+import InlineNames from "@common/InlineNames";
 
 const List = styled.ul`
   margin: 15px 0 37px;
@@ -78,7 +78,7 @@ const News = () => {
                         <strong>{part}</strong>
                       </Link>
                     ) : (
-                      <SchoolNames key={i}>{part}</SchoolNames>
+                      <InlineNames key={i}>{part}</InlineNames>
                     ),
                   )}
               </span>

@@ -61,9 +61,11 @@ test("patent records retain matching identifiers, dates, statuses and files", ()
     a.map((p) => p.number),
     b.map((p) => p.number),
   );
-  const statuses = { Published: "已公布", Issued: "已授权", Filed: "已申请" };
+  const statuses = { Published: "已公布", Granted: "已授权", Filed: "已申请" };
   a.forEach((p, i) => {
     assert.equal(b[i].date, p.date, p.number);
+    assert.ok(["neutral-atoms", "trapped-ion"].includes(p.platform));
+    assert.equal(b[i].platform, p.platform, p.number);
     assert.equal(b[i].status, statuses[p.status], p.number);
     assert.equal(b[i].links.file, p.links.file, p.number);
     assert.equal(b[i].figureNumber, p.figureNumber, p.number);
@@ -80,6 +82,19 @@ for (const language of ["en", "zh"]) {
     );
     const page = html(`${prefix}/publications/`);
     assert.equal(page("#patents article").length, patents.length);
+    const labels = language === "zh" ? zh : en;
+    const filters = page("#patents [role=group] button");
+    assert.deepEqual(
+      filters.toArray().map((button) => page(button).text()),
+      [
+        labels.publications.all + patents.length,
+        ...["neutral-atoms", "trapped-ion"].map(
+          (platform) =>
+            labels.patents[platform] +
+            patents.filter((patent) => patent.platform === platform).length,
+        ),
+      ],
+    );
     for (const patent of patents) {
       const row = page(`#patents #${patent.number}`);
       const image = `/patents/${patent.number}.jpg`;

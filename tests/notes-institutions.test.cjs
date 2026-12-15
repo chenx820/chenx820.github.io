@@ -32,14 +32,16 @@ for (const language of ["en", "zh"]) {
           "utf8",
         ),
       );
-      const link = index("a")
+      const links = index("article a")
         .toArray()
-        .find(
-          (element) => index(element).text() === `${name}, ${titles.length}`,
-        );
-      assert.ok(link, `Institution link for ${name} must exist`);
-      const href = index(link).attr("href");
-      assert.equal(href, `${prefix}/notes/institution/${slug}/`);
+        .filter((element) => index(element).text() === name);
+      assert.equal(
+        links.length,
+        titles.length,
+        `One link per note for ${name}`,
+      );
+      const href = `${prefix}/notes/institution/${slug}/`;
+      for (const link of links) assert.equal(index(link).attr("href"), href);
       const { result } = JSON.parse(
         fs.readFileSync(
           path.join(root, `public/page-data${href}page-data.json`),

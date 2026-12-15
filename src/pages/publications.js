@@ -66,6 +66,7 @@ export const query = graphql`
         title
         date(formatString: "MMM D, YYYY", locale: "en")
         number
+        platform
         status
         inventor
         summary
@@ -84,6 +85,7 @@ export const query = graphql`
         title
         date(formatString: "YYYY-MM-DD", locale: "zh")
         number
+        platform
         status
         inventor
         summary

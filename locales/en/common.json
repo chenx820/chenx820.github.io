@@ -5,6 +5,11 @@
         "job-title": "PhD Student in Computer Science and Engineering",
         "affiliation": "The Chinese University of Hong Kong"
     },
+    "regions": {
+        "hk": "Hong Kong",
+        "gb": "United Kingdom",
+        "cn": "China"
+    },
     "nav": {
         "home": "home",
         "about": "about",
@@ -12,7 +17,7 @@
         "patents": "patents",
         "publications": "publications",
         "notes": "notes",
-        "gallery": "gallery",
+        "gallery": "Moments",
         "back-to-top": "back to top",
         "random-post": "Random post",
         "tags": "Tags",
@@ -99,7 +104,9 @@
     },
     "patents": {
         "title": "Patents",
-        "filter": "Filter patents by status",
+        "filter": "Filter patents by hardware platform",
+        "neutral-atoms": "Neutral atoms",
+        "trapped-ion": "Trapped-ion",
         "figure": "Figure {{number}} in the patent",
         "application-pdf": "Application PDF",
         "see-patent": "See Patent",
@@ -155,7 +162,12 @@
         "tag-label": "{{tag}} tag"
     },
     "gallery": {
-        "title": "Gallery",
+        "title": "Moments",
+        "photos": "Photos",
+        "map": "Map",
+        "photo-count": "{{total}} photos",
+        "show-photo": "Show photo {{number}}",
+        "view": "Browse moments",
         "map-label": "World map of photo locations",
         "map-keyboard": "Use arrow keys to pan and + or - to zoom. City buttons below also open each album.",
         "zoom-in": "Zoom in",
@@ -168,8 +180,6 @@
         "previous-photo": "Previous photo",
         "next-photo": "Next photo",
         "close-lightbox": "Close photo viewer",
-        "photo-viewer": "Photo viewer",
-        "open-photo": "View {{title}}",
         "map-credit": "Map data: Natural Earth"
     },
     "common": {

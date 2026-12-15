@@ -5,56 +5,95 @@ import {
   project,
   clusterCities,
   clampView,
+  flightView,
   zoomView,
   WORLD_VIEW,
   MAX_ZOOM,
 } from "../src/components/Gallery/mapGeometry.mjs";
 
-const cities = JSON.parse(
+const albums = JSON.parse(
   readFileSync(new URL("../content/json/photos.json", import.meta.url)),
 );
+const cities = albums.filter((album) => album.coordinates);
 
-test("all 12 original photos have exactly one city and bilingual labels", () => {
-  assert.equal(cities.length, 8);
-  const files = cities.flatMap((city) =>
-    city.photos.map((photo) => photo.links.image),
-  );
-  assert.equal(files.length, 12);
-  assert.equal(new Set(files).size, 12);
+test("every moment has an image, a camera time and a bilingual story, even off the map", () => {
+  const stories = albums.flatMap((album) => album.stories);
+  for (const story of stories) {
+    assert.ok(story.photos.length, "A story needs a cover photo");
+    for (const text of [story.title, story.body]) {
+      assert.match(text.zh, /\p{Script=Han}/u);
+      assert.ok(text.en.trim().length > 0);
+    }
+    if (story.photos.length > 1) {
+      for (const { caption } of story.photos) {
+        assert.ok(caption.en.trim() && caption.zh.trim());
+      }
+    }
+  }
+  const photos = stories.flatMap((story) => story.photos);
+  const files = photos.map((photo) => photo.image);
+  assert.ok(files.length >= 12);
+  assert.equal(new Set(files).size, files.length);
+  for (const photo of photos) {
+    assert.ok(
+      existsSync(
+        new URL(`../src/static/images/${photo.image}`, import.meta.url),
+      ),
+    );
+    assert.match(
+      photo.takenAt,
+      /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/,
+    );
+  }
+});
+
+test("a location can have several stories and each story can have several photos", () => {
+  const london = cities.find((city) => city.slug === "london");
+  assert.ok(london.stories.length >= 3);
+  for (const slug of ["lungern", "paris"]) {
+    const city = cities.find((item) => item.slug === slug);
+    assert.ok(city.stories.some((story) => story.photos.length >= 2));
+  }
+});
+
+test("mapped albums have coordinates, flags and bilingual labels", () => {
+  assert.ok(cities.length >= 8);
   for (const city of cities) {
+    assert.match(city.country.code, /^[a-z]{2}$/);
+    assert.ok(
+      existsSync(
+        new URL(`../static/flags/${city.country.code}.svg`, import.meta.url),
+      ),
+      `Missing region flag for ${city.slug}`,
+    );
     assert.ok(city.coordinates[0] >= -180 && city.coordinates[0] <= 180);
     assert.ok(city.coordinates[1] >= -90 && city.coordinates[1] <= 90);
-    for (const label of [
-      city.name,
-      city.country,
-      ...city.photos.map((photo) => photo.title),
-    ]) {
+    for (const label of [city.name, city.country]) {
       assert.match(label.zh, /\p{Script=Han}/u);
       assert.doesNotMatch(label.en, /\p{Script=Han}/u);
       assert.ok(label.en.length > 0);
     }
-    for (const photo of city.photos)
-      assert.ok(
-        existsSync(
-          new URL(`../src/static/images/${photo.links.image}`, import.meta.url),
-        ),
-      );
   }
   assert.equal(
-    cities.find((city) => city.slug === "tangier").photos[0].links.image,
+    cities.find((city) => city.slug === "tangier").stories[0].photos[0].image,
     "photo_morocco.jpeg",
   );
   assert.equal(
-    cities.find((city) => city.slug === "chefchaouen").photos[0].links.image,
+    cities.find((city) => city.slug === "chefchaouen").stories[0].photos[0]
+      .image,
     "photo_morocco2.jpeg",
   );
   assert.ok(
     cities
       .find((city) => city.slug === "london")
-      .photos.some((photo) => photo.links.image === "photo_epping-forest.jpeg"),
+      .stories.some((story) =>
+        story.photos.some(
+          (photo) => photo.image === "photo_epping-forest.jpeg",
+        ),
+      ),
   );
   assert.equal(
-    cities.find((city) => city.slug === "dover").photos[0].links.image,
+    cities.find((city) => city.slug === "dover").stories[0].photos[0].image,
     "photo_white-cliff.jpeg",
   );
 });
@@ -100,4 +139,24 @@ test("wheel and pinch zoom keep the chosen world point under the cursor", () => 
     (anchor[1] - before.y) * before.zoom,
     (anchor[1] - after.y) * after.zoom,
   );
+});
+
+test("a map flight eases between cities and pulls back for longer distances", () => {
+  const from = { x: 300, y: 200, zoom: 12 };
+  const to = { x: 700, y: 200, zoom: 12 };
+  assert.deepEqual(flightView(from, to, 0), from);
+  assert.deepEqual(flightView(from, to, 1), to);
+  assert.deepEqual(flightView(from, from, 0.5), from);
+  const middle = flightView(from, to, 0.5);
+  assert.ok(Math.abs(middle.x - 500) < 1e-9);
+  assert.ok(middle.zoom < from.zoom);
+  assert.ok(flightView(from, to, 0.1).x < 320);
+  assert.ok(flightView(from, to, 0.9).x > 680);
+  for (const end of [to, WORLD_VIEW, { ...from, zoom: MAX_ZOOM }]) {
+    for (let i = 0; i <= 100; i++) {
+      const view = flightView(from, end, i / 100);
+      assert.deepEqual(view, clampView(view));
+      assert.ok(Object.values(view).every(Number.isFinite));
+    }
+  }
 });

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "gatsby-plugin-react-i18next";
 import land from "./worldLand.json";
 import IslandDetails from "./IslandDetails";
@@ -9,6 +9,7 @@ import {
   WORLD_VIEW,
   MAX_ZOOM,
   clampView,
+  flightView,
   zoomView,
   project,
   clusterCities,
@@ -16,8 +17,9 @@ import {
 
 export default function WorldMap({
   cities,
+  cover,
   language,
-  selectedCity,
+  selection,
   onSelect,
   view,
   setView,
@@ -26,6 +28,7 @@ export default function WorldMap({
   const svgRef = useRef(null);
   const viewportRef = useRef(null);
   const viewRef = useRef(view);
+  const frame = useRef(null);
   const pointers = useRef(new Map());
   const gesture = useRef(null);
   const [size, setSize] = useState({ width: 1000, height: 500 });
@@ -39,29 +42,57 @@ export default function WorldMap({
       Math.abs(group.y - view.y) <= (size.height * unit) / 2,
   );
 
+  const stopFlight = useCallback(() => {
+    cancelAnimationFrame(frame.current);
+    frame.current = null;
+  }, []);
+  useEffect(() => stopFlight, [stopFlight]);
+
+  const flyTo = useCallback(
+    (destination, duration = 750) => {
+      stopFlight();
+      const from = viewRef.current;
+      const target =
+        typeof destination === "function" ? destination : () => destination;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setView(target());
+        return;
+      }
+      const start = performance.now();
+      function tick(now) {
+        const progress = (now - start) / duration;
+        setView(flightView(from, target(), progress));
+        frame.current = progress < 1 ? requestAnimationFrame(tick) : null;
+      }
+      frame.current = requestAnimationFrame(tick);
+    },
+    [setView, stopFlight],
+  );
+
   useEffect(() => {
-    const city = cities.find((item) => item.slug === selectedCity);
-    if (!city) return;
-    const bounds = viewportRef.current.getBoundingClientRect();
-    const selectionScale = Math.min(bounds.width / W, bounds.height / H);
+    if (!selection) return;
+    const city = selection.city;
     const [x, y] = project(city.coordinates);
     const nearest = Math.min(
       ...cities
-        .filter((item) => item.slug !== selectedCity)
+        .filter((item) => item.slug !== city.slug)
         .map((item) => {
           const point = project(item.coordinates);
           return Math.hypot(point[0] - x, point[1] - y);
         }),
     );
-    // Keep the selected pin separate even when the album reduces map width.
-    setView(
-      clampView({
+    // The album slides in during the flight, changing the map's available width.
+    flyTo(() => {
+      const bounds = viewportRef.current.getBoundingClientRect();
+      const selectionScale = Math.min(bounds.width / W, bounds.height / H);
+      return clampView({
         x,
         y,
         zoom: Math.max(2.5, 58 / (nearest * selectionScale)),
-      }),
-    );
-  }, [selectedCity, cities, setView]);
+      });
+    }, 950);
+    return stopFlight;
+  }, [selection, cities, flyTo, stopFlight]);
 
   useEffect(() => {
     const element = viewportRef.current;
@@ -77,6 +108,7 @@ export default function WorldMap({
     const svg = svgRef.current;
     const wheel = (event) => {
       event.preventDefault();
+      stopFlight();
       const point = svg.createSVGPoint();
       point.x = event.clientX;
       point.y = event.clientY;
@@ -94,7 +126,7 @@ export default function WorldMap({
     };
     svg.addEventListener("wheel", wheel, { passive: false });
     return () => svg.removeEventListener("wheel", wheel);
-  }, [setView]);
+  }, [setView, stopFlight]);
 
   function startGesture() {
     gesture.current = {
@@ -105,6 +137,7 @@ export default function WorldMap({
 
   function pointerDown(event) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    stopFlight();
     event.currentTarget.setPointerCapture(event.pointerId);
     pointers.current.set(event.pointerId, [event.clientX, event.clientY]);
     startGesture();
@@ -171,6 +204,7 @@ export default function WorldMap({
     };
     if (moves[event.key]) {
       event.preventDefault();
+      stopFlight();
       setView(
         clampView({
           ...view,
@@ -180,10 +214,11 @@ export default function WorldMap({
       );
     } else if (["+", "=", "-", "Home"].includes(event.key)) {
       event.preventDefault();
-      setView(
+      flyTo(
         event.key === "Home"
           ? WORLD_VIEW
           : zoomView(view, event.key === "-" ? 0.5 : 2),
+        event.key === "Home" ? 750 : 320,
       );
     }
   }
@@ -192,7 +227,7 @@ export default function WorldMap({
     if (group.cities.length === 1) onSelect(group.cities[0]);
     else {
       const zoom = Math.min(MAX_ZOOM, view.zoom * 2.5);
-      setView(clampView({ x: group.x, y: group.y, zoom }));
+      flyTo(clampView({ x: group.x, y: group.y, zoom }), 600);
       // A cluster disappears on expansion; keep keyboard focus on the map.
       svgRef.current.focus({ preventScroll: true });
     }
@@ -208,6 +243,7 @@ export default function WorldMap({
         tabIndex={0}
         data-testid="world-map"
         data-zoom={view.zoom.toFixed(2)}
+        style={{ "--texture-opacity": Math.max(0, (4 - view.zoom) / 3) }}
         $dragging={dragging}
         viewBox={`${view.x - W / view.zoom / 2} ${view.y - H / view.zoom / 2} ${W / view.zoom} ${H / view.zoom}`}
         onPointerDown={pointerDown}
@@ -272,7 +308,7 @@ export default function WorldMap({
           const city = group.cities[0];
           const multiple = group.cities.length > 1;
           const active = group.cities.some(
-            (item) => item.slug === selectedCity,
+            (item) => item.slug === selection?.city.slug,
           );
           const label = multiple
             ? t("gallery.expand-cluster", {
@@ -314,24 +350,30 @@ export default function WorldMap({
                 ry={4}
               />
               <circle className="marker-halo" cy={-12} r={25} />
-              {multiple ? (
+              <clipPath id={`marker-${city.slug}`}>
+                <circle cy="-13" r="19" />
+              </clipPath>
+              <image
+                href={cover(city)}
+                x="-19"
+                y="-32"
+                width="38"
+                height="38"
+                preserveAspectRatio="xMidYMid slice"
+                clipPath={`url(#marker-${city.slug})`}
+              />
+              <circle className="marker-frame" cy="-13" r="20" />
+              {multiple && (
                 <>
-                  <circle className="marker-cluster" cy={-10} r={18} />
-                  <text textAnchor="middle" y={-5} className="marker-number">
+                  <circle className="marker-count" cx="15" cy="-28" r="10" />
+                  <text
+                    className="marker-number"
+                    x="15"
+                    y="-24"
+                    textAnchor="middle"
+                  >
                     {group.cities.length}
                   </text>
-                </>
-              ) : (
-                <>
-                  <path
-                    className="marker-dot"
-                    d="M-14 -29 Q-14 -35 -8 -35 H8 Q14 -35 14 -29 V-14 Q14 -8 8 -8 H4 L0 -2 L-4 -8 H-8 Q-14 -8 -14 -14Z"
-                  />
-                  <path
-                    className="marker-camera"
-                    d="M-7 -26 H-4 L-2 -29 H3 L5 -26 H7 Q9 -26 9 -24 V-17 Q9 -15 7 -15 H-7 Q-9 -15 -9 -17 V-24 Q-9 -26 -7 -26Z"
-                  />
-                  <circle className="marker-center" cy={-21} r={3.3} />
                 </>
               )}
               {!multiple && (
@@ -346,7 +388,7 @@ export default function WorldMap({
       <MapControls aria-label={t("gallery.map-label")}>
         <button
           type="button"
-          onClick={() => setView(zoomView(view, 2))}
+          onClick={() => flyTo(zoomView(view, 2), 320)}
           disabled={view.zoom >= MAX_ZOOM}
           aria-label={t("gallery.zoom-in")}
         >
@@ -354,7 +396,7 @@ export default function WorldMap({
         </button>
         <button
           type="button"
-          onClick={() => setView(zoomView(view, 0.5))}
+          onClick={() => flyTo(zoomView(view, 0.5), 320)}
           disabled={view.zoom <= 1}
           aria-label={t("gallery.zoom-out")}
         >
@@ -363,7 +405,7 @@ export default function WorldMap({
         <button
           type="button"
           className="map-reset"
-          onClick={() => setView(WORLD_VIEW)}
+          onClick={() => flyTo(WORLD_VIEW)}
         >
           {t("gallery.reset-map")}
         </button>

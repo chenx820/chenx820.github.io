@@ -4,7 +4,7 @@ import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilePdf, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import ResearchWordCloud from "../Home/ResearchWordCloud";
-import SchoolNames from "@common/SchoolNames";
+import InlineNames from "@common/InlineNames";
 import { areas } from "./areas";
 
 const Page = styled.div`
@@ -146,7 +146,7 @@ const Research = ({ projects, papers }) => {
         <div>
           <h3>{t(`${key}.title`)}</h3>
           <p className="context">
-            <SchoolNames>{t(`${key}.context`)}</SchoolNames>
+            <InlineNames>{t(`${key}.context`)}</InlineNames>
           </p>
           <p className="text">{t(`${key}.description`)}</p>
           <div className="resources">

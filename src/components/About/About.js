@@ -6,7 +6,7 @@ import {
   faGraduationCap,
 } from "@fortawesome/free-solid-svg-icons";
 import { Intro } from "../Home/Home.style";
-import SchoolNames from "@common/SchoolNames";
+import InlineNames from "@common/InlineNames";
 
 const About = ({ portrait }) => {
   const { t } = useTranslation();
@@ -19,7 +19,7 @@ const About = ({ portrait }) => {
         </h1>
         <p className="role">
           {t("global.job-title")}
-          <SchoolNames>{t("global.affiliation")}</SchoolNames>
+          <InlineNames>{t("global.affiliation")}</InlineNames>
         </p>
       </div>
       <div className="portrait">
@@ -61,7 +61,7 @@ const About = ({ portrait }) => {
           />
         </p>
         <p>
-          <SchoolNames>{t("home.background")}</SchoolNames>
+          <InlineNames>{t("home.background")}</InlineNames>
         </p>
         <div className="contact">
           <a href="mailto:chen.huang678@gmail.com">

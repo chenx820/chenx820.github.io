@@ -6,6 +6,7 @@ import Layout from "@components/Layout/Layout";
 import SEO from "@components/seo";
 
 import IFrame from "@common/IFrame";
+import InlineNames from "@common/InlineNames";
 
 import SocialShareSection from "@src/components/Notes/SocialShareSection";
 import ScrollExtras from "@common/ScrollExtras";
@@ -50,8 +51,10 @@ const Research = ({ data }) => {
             <aside>
               <InfoTitle>{t("research.collaborators")}</InfoTitle>
               <ul>
-                {project.info.collaborators.map((collaborators, i) => (
-                  <li key={i}>{collaborators}</li>
+                {project.info.collaborators.map((name) => (
+                  <li key={name}>
+                    <InlineNames>{name}</InlineNames>
+                  </li>
                 ))}
               </ul>
             </aside>
