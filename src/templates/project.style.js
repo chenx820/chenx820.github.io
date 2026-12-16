@@ -45,6 +45,7 @@ export const ResearchWrapper = styled.section`
   .markdown-content h3 {
     font-size: 1.13rem;
   }
+  .markdown-content a[href^="https://github.com/"],
   .markdown-content a[href$=".pdf"],
   .markdown-content a[href*=".pdf#"] {
     text-decoration: underline;

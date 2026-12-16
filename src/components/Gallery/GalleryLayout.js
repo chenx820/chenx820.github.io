@@ -17,15 +17,25 @@ import {
   PhotoCard,
 } from "./Gallery.style";
 
+// Camera timestamps use a fixed YYYY-MM-DDTHH:mm format, in local time.
+const newestPhotoFirst = (a, b) => b.takenAt.localeCompare(a.takenAt);
+const newestStoryFirst = (a, b) => newestPhotoFirst(a.photos[0], b.photos[0]);
+
 // Entries without coordinates can be read in the journal without a map pin.
 const locations = albums.map((album) => ({
   ...album,
-  stories: album.stories.map((story) => ({ ...story, country: album.country })),
+  stories: album.stories
+    .map((story) => ({
+      ...story,
+      country: album.country,
+      photos: [...story.photos].sort(newestPhotoFirst),
+    }))
+    .sort(newestStoryFirst),
 }));
 const cities = locations.filter((city) => city.coordinates);
 const stories = locations
   .flatMap((album) => album.stories)
-  .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+  .sort(newestStoryFirst);
 
 export default function Gallery() {
   const [showMap, setShowMap] = useState(false);

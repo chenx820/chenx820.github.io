@@ -17,7 +17,7 @@
         "patents": "patents",
         "publications": "publications",
         "notes": "notes",
-        "gallery": "Moments",
+        "moments": "Moments",
         "back-to-top": "back to top",
         "random-post": "Random post",
         "tags": "Tags",
@@ -33,7 +33,19 @@
         "all-news": "All news",
         "selected": "Selected publications",
         "all": "View all",
-        "interests": "Research interests"
+        "interests": "Research interests",
+        "projects": {
+            "title": "Projects",
+            "zap": "A compiler for zoned neutral-atom arrays. It looks ahead to find atoms that can stay in place for the next gate.",
+            "fatqat": "A Python toolkit for writing quantum programs and simulating them at the circuit, hardware and pulse levels.",
+            "education": "SpaceQat’s interactive course lets beginners build circuits and explore quantum interference.",
+            "education-title": "Quantum Education",
+            "gate": "I led the Gate Manager project, building a Python package to automate gate-voltage sweeps and current measurements.",
+            "stars": "{{total}} GitHub stars",
+            "paper": "Paper",
+            "docs": "Docs",
+            "course": "Course"
+        }
     },
     "about": {
         "title": "About Me",
@@ -81,7 +93,7 @@
             "label": "Semiconductor qubits",
             "title": "Charge noise in semiconductor spin qubits",
             "context": "Imperial College London | Master's research | 2024-2025",
-            "description": "I studied how charge fluctuations affect silicon quantum dots. I measured current through the dots as I varied gate voltages, then analyzed fluctuations over time to characterize the noise spectrum.",
+            "description": "I led the <gate>Gate Manager</gate> project to automate gate-voltage sweeps and current measurements in silicon quantum dots. I also used <noise>Charge Noise Simulation</noise> to test whether I could recover a known 1/f noise spectrum from simulated current traces.",
             "alt": "Coulomb diamonds measured in a silicon quantum dot",
             "words": [
                 "spin qubits",

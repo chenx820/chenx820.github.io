@@ -7,7 +7,7 @@ import {
   faClone,
 } from "@fortawesome/free-solid-svg-icons";
 import RegionFlag from "@common/RegionFlag";
-import { GalleryHeader, MomentGrid } from "./Gallery.style";
+import { GalleryHeader, MomentTimeline, MomentGrid } from "./Gallery.style";
 
 // Camera timestamps are wall-clock times, independent of the visitor's time zone.
 export function TakenAt({ value, language, detailed = false }) {
@@ -70,15 +70,41 @@ export function PhotoCount({ total }) {
 }
 
 export function Moments({ stories, images, language, openStory }) {
+  const years = new Map();
+  for (const story of stories) {
+    const year = story.photos[0].takenAt.slice(0, 4);
+    if (!years.has(year)) years.set(year, []);
+    years.get(year).push(story);
+  }
+
   return (
-    <MomentGrid>
+    <MomentTimeline>
+      {Array.from(years, ([year, entries], index) => (
+        <section key={year} aria-labelledby={`moments-${year}`}>
+          <h2 id={`moments-${year}`}>{year}</h2>
+          <YearPhotos
+            stories={entries}
+            images={images}
+            language={language}
+            openStory={openStory}
+            firstYear={index === 0}
+          />
+        </section>
+      ))}
+    </MomentTimeline>
+  );
+}
+
+function YearPhotos({ stories, images, language, openStory, firstYear }) {
+  return (
+    <MomentGrid $compact={stories.length <= 3}>
       {stories.map((story, index) => {
         const cover = story.photos[0];
         const image = images[cover.image].full;
         const ratio = image.width / image.height;
         const sizes =
           ratio < 1
-            ? "(max-width: 800px) 44vw, 320px"
+            ? "(max-width: 800px) 85vw, 320px"
             : "(max-width: 800px) 92vw, 660px";
         const excerpt =
           story.excerpt?.[language] ||
@@ -107,7 +133,7 @@ export function Moments({ stories, images, language, openStory }) {
                   sizes={sizes}
                   width={image.width}
                   height={image.height}
-                  loading={index < 2 ? "eager" : "lazy"}
+                  loading={firstYear && index < 2 ? "eager" : "lazy"}
                   alt=""
                 />
               </picture>

@@ -1,11 +1,11 @@
 import React from "react";
-import { Link, useTranslation } from "gatsby-plugin-react-i18next";
+import { Link, Trans, useTranslation } from "gatsby-plugin-react-i18next";
 import styled from "styled-components";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFilePdf, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import ResearchWordCloud from "../Home/ResearchWordCloud";
 import InlineNames from "@common/InlineNames";
-import { areas } from "./areas";
+import { areas, dotProjects } from "./areas";
 
 const Page = styled.div`
   max-width: 940px;
@@ -33,6 +33,7 @@ const Page = styled.div`
   }
   article {
     display: grid;
+    scroll-margin-top: 72px;
     grid-template-columns: 28% minmax(0, 1fr);
     gap: 28px;
     align-items: center;
@@ -82,12 +83,14 @@ const Page = styled.div`
     margin-top: 12px;
     font: 700 0.96rem/1.6 ${(p) => p.theme.secondaryFontFamily};
   }
-  .resources a {
+  .resources a,
+  .text a {
     text-decoration: underline;
     text-decoration-color: ${(p) => p.theme.primaryColor};
     text-underline-offset: 4px;
   }
-  .resources a:hover {
+  .resources a:hover,
+  .text a:hover {
     text-decoration-color: currentColor;
   }
   .resources svg {
@@ -148,7 +151,21 @@ const Research = ({ projects, papers }) => {
           <p className="context">
             <InlineNames>{t(`${key}.context`)}</InlineNames>
           </p>
-          <p className="text">{t(`${key}.description`)}</p>
+          <p className="text">
+            {id === "dots" ? (
+              <Trans
+                i18nKey="research.dots.description"
+                components={Object.fromEntries(
+                  dotProjects.map(({ id, repository }) => [
+                    id,
+                    <a key={id} href={`https://github.com/${repository}`} />,
+                  ]),
+                )}
+              />
+            ) : (
+              t(`${key}.description`)
+            )}
+          </p>
           <div className="resources">
             {resources?.map(([label, href]) => (
               <a

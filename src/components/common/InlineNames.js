@@ -1,6 +1,5 @@
 import React from "react";
 import styled from "styled-components";
-import { useTranslation } from "gatsby-plugin-react-i18next";
 import RegionFlag from "./RegionFlag";
 import baidu from "@src/static/institutions/baidu.png";
 import cuhk from "@src/static/institutions/cuhk.png";
@@ -35,7 +34,6 @@ const institutions = [
     names: ["Baidu Research", "百度研究院"],
     href: "https://research.baidu.com/",
     icon: baidu,
-    region: "cn",
     style: "baidu",
   },
 ];
@@ -66,10 +64,6 @@ const Institution = styled.a`
     vertical-align: -0.16em;
     object-fit: contain;
   }
-  span > img:not(.logo) {
-    margin-inline-start: 0.28em;
-    font-size: 0.9em;
-  }
   /* The HUST seal occupies the left end of the university wordmark. */
   img.seal {
     width: 1.38em;
@@ -95,7 +89,6 @@ const Location = styled.span`
 `;
 
 const InlineNames = ({ children }) => {
-  const { t } = useTranslation();
   return children.split(names).map((text, i) => {
     const region = locations.get(text);
     if (region) {
@@ -123,12 +116,6 @@ const InlineNames = ({ children }) => {
                 />
               )}
               {word}
-              {item.region && index === words.length - 1 && (
-                <RegionFlag
-                  code={item.region}
-                  label={t(`regions.${item.region}`)}
-                />
-              )}
             </span>
           </React.Fragment>
         ))}

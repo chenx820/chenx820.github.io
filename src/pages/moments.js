@@ -7,7 +7,7 @@ import Layout from "@components/Layout/Layout";
 
 import Gallery from "@src/components/Gallery/GalleryLayout";
 
-const GalleryPage = () => {
+const MomentsPage = () => {
   const { t } = useTranslation();
   return (
     <Layout>
@@ -18,7 +18,7 @@ const GalleryPage = () => {
   );
 };
 
-export default GalleryPage;
+export default MomentsPage;
 
 export const query = graphql`
   query ($language: String!) {

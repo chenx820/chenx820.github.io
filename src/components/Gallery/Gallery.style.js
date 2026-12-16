@@ -111,6 +111,69 @@ export const GalleryHeader = styled.header`
   }
 `;
 
+export const MomentTimeline = styled.div`
+  --axis: 76px;
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    left: var(--axis);
+    top: 14px;
+    bottom: 0;
+    width: 2px;
+    background: ${(p) => p.theme.borderColor};
+  }
+  section {
+    display: grid;
+    grid-template-columns: var(--axis) minmax(0, 1fr);
+    gap: 26px;
+  }
+  section + section {
+    margin-top: 48px;
+  }
+  h2 {
+    position: sticky;
+    top: 92px;
+    align-self: start;
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 28px;
+    font-weight: 600;
+    color: ${(p) => p.theme.primaryTextColor};
+  }
+  h2::before {
+    content: "";
+    position: absolute;
+    left: var(--axis);
+    top: 50%;
+    transform: translate(-4px, -50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 4px ${(p) => p.theme.bgColor};
+  }
+  @media (max-width: 800px) {
+    --axis: 4px;
+    section {
+      display: block;
+      padding-left: 22px;
+    }
+    section + section {
+      margin-top: 32px;
+    }
+    h2 {
+      position: relative;
+      top: auto;
+      margin-bottom: 12px;
+      font-size: 1.125rem;
+    }
+    h2::before {
+      left: calc(var(--axis) - 22px);
+    }
+  }
+`;
+
 export const MomentGrid = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -126,14 +189,10 @@ export const MomentGrid = styled.div`
     min-width: 0;
     color: inherit;
     font: 1rem/1.46 ${(p) => p.theme.secondaryFontFamily};
-    flex: var(--ratio) 1 calc(var(--ratio) * 20%);
-  }
-  /* The first landscape and portrait share a larger opening row. */
-  button:first-child {
-    flex-basis: 61%;
-  }
-  button:nth-child(2) {
-    flex-basis: 27%;
+    /* Fit up to three landscapes in one row for years with few entries. */
+    flex: var(--ratio) 1
+      calc(var(--ratio) * ${(p) => (p.$compact ? "20%" : "29%")});
+    max-width: calc(var(--ratio) * 480px);
   }
   picture img {
     display: block;
@@ -174,18 +233,14 @@ export const MomentGrid = styled.div`
     overflow: hidden;
     text-wrap: pretty;
   }
-  @media (max-width: 1100px) {
-    button {
-      flex-basis: calc(var(--ratio) * 30%);
-    }
-  }
   @media (max-width: 800px) {
     gap: 24px 12px;
-    button:nth-child(n) {
+    button {
       flex-basis: 100%;
+      max-width: none;
     }
-    button.portrait:nth-child(n) {
-      flex-basis: 46%;
+    button.portrait {
+      flex: 1 1 46%;
     }
     .place {
       margin-top: 7px;

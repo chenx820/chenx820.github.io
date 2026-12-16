@@ -5,8 +5,7 @@ export const NavWrapper = styled.header`
   z-index: 1000;
   top: 0;
   inset-inline: 0;
-  background: ${(p) =>
-    p.theme.dark ? "rgba(28,32,46,.96)" : "rgba(250,252,254,.96)"};
+  background: ${(p) => p.theme.bgColor}f5;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid ${(p) => p.theme.borderColor};
 `;

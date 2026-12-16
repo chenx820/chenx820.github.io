@@ -76,6 +76,127 @@ test("patent records retain matching identifiers, dates, statuses and files", ()
 
 for (const language of ["en", "zh"]) {
   const prefix = language === "zh" ? "/zh" : "";
+  test(`${language}: home projects link to code and learning resources`, () => {
+    const page = html(`${prefix}/`);
+    const projects = page("#projects article");
+    assert.deepEqual(
+      projects
+        .find("small")
+        .toArray()
+        .map((owner) => page(owner).text()),
+      ["BAQIS-Quantum", "SpaceQat", "SpaceQat", "chenx820"],
+    );
+    for (const item of projects.toArray()) {
+      const row = page(item);
+      assert.ok(row.find("small img").attr("src"));
+      assert.match(row.find(".stars").text(), /^☆\d+$/);
+      assert.equal(row.find("h3 a").attr("target"), "_blank");
+    }
+    assert.deepEqual(
+      projects
+        .find("h3")
+        .toArray()
+        .map((heading) => page(heading).text()),
+      [
+        "ZAP",
+        "FatQat",
+        language === "zh" ? "量子计算教育" : "Quantum Education",
+        "Gate Manager",
+      ],
+    );
+    assert.deepEqual(
+      projects
+        .find("h3 a, .resource")
+        .toArray()
+        .map((link) => page(link).attr("href")),
+      [
+        "https://github.com/BAQIS-Quantum/neutral-atom-compilation",
+        "/research/zap_tqe_2026.pdf",
+        "https://github.com/spaceqat/fatqat",
+        "https://fatqat.readthedocs.io/en/latest/",
+        "https://space-qat.com/courses/intro/",
+        "https://space-qat.com/courses/intro/",
+        "https://github.com/chenx820/gate-manager",
+        `${prefix}/research/charge-noise-in-semiconductor-qubits/#Gate-Manager`,
+      ],
+    );
+    const education = projects.filter(
+      ':has(a[href="https://space-qat.com/courses/intro/"])',
+    );
+    assert.equal(
+      education.find(".resource").text(),
+      language === "zh" ? "进入课程" : "Course",
+    );
+    assert.equal(
+      education.find(".stars").attr("href"),
+      "https://github.com/spaceqat/courses",
+    );
+  });
+
+  test(`${language}: semiconductor projects connect the overview, study and source code`, () => {
+    const overview = html(`${prefix}/research/`);
+    const study = html(
+      `${prefix}/research/charge-noise-in-semiconductor-qubits/`,
+    );
+    for (const [name, repo] of [
+      ["Gate Manager", "gate-manager"],
+      ["Charge Noise Simulation", "charge-noise-simulation"],
+    ]) {
+      const link = `a[href="https://github.com/chenx820/${repo}"]`;
+      assert.equal(overview(`#dots ${link}`).text(), name);
+      assert.equal(study(`.markdown-content ${link}`).text(), name);
+      assert.equal(study(`h2#${name.replaceAll(" ", "-")}`).text(), name);
+    }
+    const leadership =
+      language === "zh"
+        ? /我主导了 Gate Manager 项目/
+        : /I led the Gate Manager project/;
+    assert.match(study(".research__info").text(), leadership);
+    assert.match(overview("#dots").text(), leadership);
+  });
+
+  test(`${language}: Moments groups stories by year, newest photo first`, () => {
+    const page = html(`${prefix}/moments/`);
+    const dates = require("../content/json/photos.json")
+      .flatMap((album) => album.stories)
+      .map((story) =>
+        story.photos
+          .map((photo) => photo.takenAt)
+          .sort()
+          .at(-1),
+      )
+      .sort()
+      .reverse();
+    const years = [...new Set(dates.map((date) => date.slice(0, 4)))];
+    const headings = page("#photo section h2");
+    assert.deepEqual(
+      headings.toArray().map((h) => page(h).text()),
+      years,
+    );
+    headings.each((i, heading) => {
+      const times = page(heading).closest("section").find("button time");
+      assert.deepEqual(
+        times.toArray().map((time) => page(time).attr("datetime")),
+        dates.filter((date) => date.startsWith(years[i])),
+      );
+    });
+  });
+
+  test(`${language}: navigation and legacy gallery links point to Moments`, () => {
+    const route = `${prefix}/moments/`;
+    const home = html(`${prefix}/`);
+    const page = html(route);
+    assert.ok(home(`a[href="${route}"]`).length);
+    assert.ok(page(`footer a[href="${route}"]`).length);
+    assert.equal(page("h1").text(), language === "zh" ? "生活片段" : "Moments");
+    const legacy = html(`${prefix}/gallery/`);
+    assert.equal(legacy("a").attr("href"), route);
+    assert.equal(
+      legacy('link[rel="canonical"]').attr("href"),
+      page('link[rel="canonical"]').attr("href"),
+    );
+  });
+
   test(`${language}: patent rows link to their drawings and source pages`, () => {
     const patents = require(
       `../content/json/patents${language === "zh" ? "_zh" : ""}.json`,

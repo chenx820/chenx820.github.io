@@ -1,3 +1,17 @@
+export const gateManager = {
+  id: "gate",
+  title: "Gate Manager",
+  repository: "chenx820/gate-manager",
+};
+
+export const dotProjects = [
+  gateManager,
+  {
+    id: "noise",
+    repository: "chenx820/charge-noise-simulation",
+  },
+];
+
 export const areas = [
   { id: "atoms", imageSource: "/research/zap_tqe_2026.pdf#page=3" },
   {

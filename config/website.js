@@ -21,7 +21,7 @@ const website = {
   cloudflareWebAnalyticsToken: "4d434e7f00884781b0073f2ed14f492e",
   // Manifest
   themeColor: " #799EFF",
-  backgroundColor: " #FFFFFF",
+  backgroundColor: "#fdfdfd",
 };
 
 module.exports = website;

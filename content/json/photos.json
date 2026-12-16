@@ -24,7 +24,6 @@
           "en": "Just past three on a December afternoon, the tips of the bridge had already turned gold. Look through the gap below and there’s another bridge.",
           "zh": "十二月的伦敦，下午三点多，桥尖上已经有了金色。桥下的缝隙里，还能看见另一座桥。"
         },
-        "order": 4,
         "photos": [
           {
             "image": "photo_london2.jpeg",
@@ -41,7 +40,6 @@
           "en": "Christmas starts overhead on Regent Street. It was only November, and a pair of wings already stretched across the street.",
           "zh": "十一月的摄政街，圣诞节先从头顶开始了。天使的翅膀从街的一边一直伸到另一边。"
         },
-        "order": 9,
         "photos": [
           {
             "image": "photo_regents.jpeg",
@@ -58,7 +56,6 @@
           "en": "Two seasons on one path. The canopy is still green, but two walkers and a little dog are already ankle-deep in autumn.",
           "zh": "十月的森林有两种季节。抬头看，树叶还是绿的。低头看，两个人和一只小狗已经走进了秋天。"
         },
-        "order": 8,
         "photos": [
           {
             "image": "photo_epping-forest.jpeg",
@@ -93,7 +90,6 @@
           "en": "The road winds across the grass and disappears near the white cliffs. A little lighthouse picks up the trail out at sea.",
           "zh": "弯弯的路在草坡上绕了好久。到了白崖边，路不见了，海上多了一座小小的灯塔。"
         },
-        "order": 3,
         "photos": [
           {
             "image": "photo_white-cliff.jpeg",
@@ -124,7 +120,6 @@
           "en": "Lake Lungern",
           "zh": "龙疆湖"
         },
-        "order": 2,
         "headline": {
           "en": "A train by the lake in June",
           "zh": "六月，湖边的列车"
@@ -183,7 +178,6 @@
           "en": "The March blossoms almost hide the lamp in Beihai Park. It’s still daylight, but the glass already glows orange through the petals.",
           "zh": "三月的北海公园，花枝几乎把路灯藏住了。灯还没亮，隔着花瓣看，已经有一点暖橙色。"
         },
-        "order": 6,
         "photos": [
           {
             "image": "photo_beihai-park.jpeg",
@@ -218,7 +212,6 @@
           "en": "In the archway, everyone is a silhouette. A few more steps and they’re back in colour against the red buildings across the courtyard.",
           "zh": "穿过拱门之前，人都成了剪影。往前几步，就走进了对面那一整排红房子里。"
         },
-        "order": 5,
         "photos": [
           {
             "image": "photo_copenhagen.jpeg",
@@ -253,7 +246,6 @@
           "en": "Off Tangier, the sea was half silver, half blue. A day later in Chefchaouen, the blue had moved up into the hills.",
           "zh": "从丹吉尔的山坡望出去，海面一半银白，一半深蓝。第二天，在舍夫沙万，蓝色从海里搬到了山上。"
         },
-        "order": 10,
         "photos": [
           {
             "image": "photo_morocco.jpeg",
@@ -296,7 +288,6 @@
           "en": "A vendor pointed to his basket and told me it was his “company.”",
           "zh": "山脚下的小贩指着篮子，说这就是他的 company。他还会说「薄利多销」！"
         },
-        "order": 1,
         "photos": [
           {
             "image": "photo_morocco2.jpeg",
@@ -327,7 +318,6 @@
           "en": "Paris",
           "zh": "巴黎"
         },
-        "order": 7,
         "headline": {
           "en": "A morning at the Louvre",
           "zh": "卢浮宫的一个上午"

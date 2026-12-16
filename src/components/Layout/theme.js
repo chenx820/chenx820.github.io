@@ -44,7 +44,7 @@ const themeCommon = {
 // Use the palette blue directly for the primary color.
 export const themelight = {
   dark: false,
-  bgColor: "#fafcfe",
+  bgColor: "#fdfdfd",
   borderColor: "#dce7ef",
   pastelBlue: "#a8d8ea",
   pastelPurple: "#aa96da",

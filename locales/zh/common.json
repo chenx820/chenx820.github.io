@@ -17,7 +17,7 @@
     "patents": "专利",
     "publications": "学术成果",
     "notes": "笔记",
-    "gallery": "生活片段",
+    "moments": "生活片段",
     "back-to-top": "返回顶部",
     "random-post": "随机文章",
     "tags": "标签",
@@ -33,7 +33,19 @@
     "all-news": "全部动态",
     "selected": "代表论文",
     "all": "查看全部",
-    "interests": "研究兴趣"
+    "interests": "研究兴趣",
+    "projects": {
+      "title": "项目",
+      "zap": "面向分区中性原子阵列的编译器。通过预判后续量子门的需求，让部分原子留在原位，减少往返搬运。",
+      "fatqat": "量子计算 Python 工具包。用同一份程序模拟量子线路、检验硬件约束，或研究脉冲驱动下的系统演化。",
+      "education": "在量立方 SpaceQat 的互动课程《量子计算入门》中，学习者可以搭建线路、探索量子干涉，写出第一个量子程序。",
+      "education-title": "量子计算教育",
+      "gate": "我主导了 Gate Manager 项目，开发了用于自动扫描栅极电压和采集电流数据的 Python 工具。",
+      "stars": "GitHub 星标数 {{total}}",
+      "paper": "论文",
+      "docs": "文档",
+      "course": "进入课程"
+    }
   },
   "about": {
     "title": "关于我",
@@ -81,7 +93,7 @@
       "label": "半导体量子比特",
       "title": "半导体自旋量子比特中的电荷噪声",
       "context": "帝国理工学院 · 硕士研究 · 2024–2025",
-      "description": "我研究电荷涨落对硅量子点的影响。通过扫描栅极电压，测量流经量子点的电流，再分析电流随时间的波动，我提取了电荷噪声的频谱特征。",
+      "description": "在研究硅量子点的电荷噪声时，我主导了 <gate>Gate Manager</gate> 项目，实现了栅压扫描和电流测量的自动化。我还用 <noise>Charge Noise Simulation</noise> 模拟电流信号，检验频谱分析能否还原预设的 1/f 噪声特征。",
       "alt": "硅量子点输运测量中的库仑菱形",
       "words": [
         "自旋量子比特",
