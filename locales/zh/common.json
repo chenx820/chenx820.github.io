@@ -27,7 +27,7 @@
   },
   "home": {
     "other-name": "Chen Huang",
-    "focus": "我主要研究量子编译与量子计算机体系结构，尤其关注中性原子系统的软硬件协同设计。我曾在 <lab>LIANG LAB</lab> 跟随 Zhiding Liang 教授开展研究。",
+    "focus": "我主要研究量子编译与量子计算机体系结构，尤其关注中性原子系统的软硬件协同设计。我曾在 <lab>LIANG LAB</lab> 跟随 <advisor>Zhiding Liang</advisor> 教授开展研究。",
     "background": "我先后在华中科技大学和帝国理工学院获得物理学学士和硕士学位。从量子器件表征到编译器设计，我在量子计算的多个层面都有实践经验。我测量过硅量子点中的电荷噪声，用 Python 编写过仪器控制程序，也为离子阱系统开发了自动校准工具。",
     "news": "近况",
     "all-news": "全部动态",

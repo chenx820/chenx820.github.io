@@ -57,6 +57,9 @@ const About = ({ portrait }) => {
             i18nKey="home.focus"
             components={{
               lab: <a href="https://www.innovationadvancedlab.com/" />,
+              advisor: (
+                <a href="https://research.cuhk.edu.hk/en/persons/zhiding-liang/" />
+              ),
             }}
           />
         </p>

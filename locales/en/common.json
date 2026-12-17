@@ -27,7 +27,7 @@
     },
     "home": {
         "other-name": "黄晨",
-        "focus": "My research focuses on quantum compilation and quantum computer architecture, particularly hardware–software co-design for neutral-atom systems. I worked in <lab>LIANG LAB</lab> under the supervision of Prof. Zhiding Liang.",
+        "focus": "My research focuses on quantum compilation and quantum computer architecture, particularly hardware–software co-design for neutral-atom systems. I worked in <lab>LIANG LAB</lab> under the supervision of Prof. <advisor>Zhiding Liang</advisor>.",
         "background": "I earned a B.S. in physics from HUST and an M.S. in physics from Imperial College London. My hands-on experience spans the quantum computing stack, from device characterization to compiler design. I’ve measured charge noise in silicon quantum dots, written Python tools to control lab instruments, and automated calibration for trapped-ion systems.",
         "news": "News",
         "all-news": "All news",
