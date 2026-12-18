@@ -4,6 +4,7 @@ import { Link, useI18next, useTranslation } from "gatsby-plugin-react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import { SectionHeading } from "../Home/Home.style";
+import { bridgeCoverage } from "../../data/publicationResources";
 import InlineNames from "@common/InlineNames";
 
 const List = styled.ul`
@@ -91,10 +92,7 @@ const News = () => {
                     ),
                   )}
                 {item.includes("BRIDGE") && (
-                  <a
-                    className="coverage"
-                    href="https://www.news.cn/liangzi/20261201/99904e74ab3b4652b4b5a7eb1a2e0055/c.html"
-                  >
+                  <a className="coverage" href={bridgeCoverage}>
                     {t("about.bridge-coverage")}
                   </a>
                 )}

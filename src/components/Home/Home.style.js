@@ -64,7 +64,7 @@ export const Intro = styled.section`
     display: flex;
     flex-wrap: wrap;
     gap: 10px 21px;
-    font: 700 1rem ${(p) => p.theme.secondaryFontFamily};
+    font: 600 1rem ${(p) => p.theme.secondaryFontFamily};
     a {
       display: inline-flex;
       gap: 6px;
@@ -143,7 +143,7 @@ export const SectionHeading = styled.header`
     align-items: center;
     gap: 6px;
     color: ${(p) => p.theme.primaryTextColor};
-    font: 700 0.95rem ${(p) => p.theme.secondaryFontFamily};
+    font: 600 0.95rem ${(p) => p.theme.secondaryFontFamily};
     background: none;
     border: 0;
     padding: 0;
@@ -158,61 +158,5 @@ export const SectionHeading = styled.header`
       font-size: 0.87rem;
     }
     padding-bottom: 9px;
-  }
-`;
-
-export const SelectedPaper = styled.article`
-  display: grid;
-  grid-template-columns: 21% minmax(0, 1fr);
-  align-items: center;
-  gap: 25px;
-  padding: 20px 0;
-  & + & {
-    border-top: 1px solid ${(p) => p.theme.borderColor};
-  }
-  img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1.88;
-    padding: 7px;
-    object-fit: contain;
-    border: 1px solid ${(p) => p.theme.borderColor};
-    border-radius: 9px;
-    background: white;
-  }
-  h3 {
-    margin: 0;
-    line-height: 1.45;
-    font-size: 1.06rem;
-    letter-spacing: -0.018em;
-    text-wrap: balance;
-  }
-  h3 a {
-    color: inherit;
-  }
-  p {
-    margin-top: 6px;
-    color: ${(p) => (p.theme.dark ? "#c2c9d8" : "#495c70")};
-    line-height: 1.45;
-  }
-  @media (max-width: 620px) {
-    display: block;
-    padding: 16px 0;
-    img {
-      width: 32%;
-      float: left;
-      height: 70px;
-      margin: 2px 12px 6px 0;
-      padding: 4px;
-    }
-    h3 {
-      font-size: 0.94rem;
-      text-wrap: pretty;
-    }
-    p {
-      clear: both;
-      padding-top: 4px;
-      font-size: 0.95rem;
-    }
   }
 `;

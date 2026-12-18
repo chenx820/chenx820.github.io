@@ -68,7 +68,7 @@ const Page = styled.div`
     text-wrap: balance;
     font-size: 0.95rem;
     color: ${(p) => p.theme.primaryTextColor};
-    font-weight: 700;
+    font-weight: 600;
     margin-bottom: 9px;
   }
   .text {
@@ -81,7 +81,7 @@ const Page = styled.div`
     align-items: baseline;
     flex-wrap: wrap;
     margin-top: 12px;
-    font: 700 0.96rem/1.6 ${(p) => p.theme.secondaryFontFamily};
+    font: 600 0.96rem/1.6 ${(p) => p.theme.secondaryFontFamily};
   }
   .resources a,
   .text a {

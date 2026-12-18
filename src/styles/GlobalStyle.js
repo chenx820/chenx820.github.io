@@ -39,6 +39,10 @@ const GlobalStyle = createGlobalStyle`
     color: ${(p) => p.theme.textColor};
   }
   
+  h1, h2, h3, h4, h5, h6, body strong, body b, th, optgroup {
+    font-weight: 600;
+  }
+
   h1, h2, h3, h4, h5, h6 {
     margin: 10px 0;
     line-height: 140%;

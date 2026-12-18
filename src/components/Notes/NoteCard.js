@@ -60,7 +60,7 @@ const Entry = styled.article`
     align-items: baseline;
   }
   header > a {
-    font: 700 0.93rem ${(p) => p.theme.secondaryFontFamily};
+    font: 600 0.93rem ${(p) => p.theme.secondaryFontFamily};
     white-space: nowrap;
   }
   p {
@@ -153,7 +153,7 @@ const Tags = styled.div`
   display: flex;
   flex-wrap: wrap;
   gap: 5px 14px;
-  font: 700 0.88rem/1.5 ${(p) => p.theme.secondaryFontFamily};
+  font: 600 0.88rem/1.5 ${(p) => p.theme.secondaryFontFamily};
   margin-top: 8px;
   a::before {
     content: "#";

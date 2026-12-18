@@ -15,7 +15,7 @@ const Reading = styled.section`
     margin: 20px 0 10px;
   }
   > a {
-    font: 700 0.95rem ${(p) => p.theme.secondaryFontFamily};
+    font: 600 0.95rem ${(p) => p.theme.secondaryFontFamily};
   }
   .markdown-content {
     padding-top: 12px;

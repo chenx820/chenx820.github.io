@@ -32,7 +32,7 @@ const SkillsWrapper = styled.section`
       z-index: -1;
       left: 0;
       right: 0;
-      font-weight: 900;
+      font-weight: 600;
       user-select: none;
     }
     z-index: -1;

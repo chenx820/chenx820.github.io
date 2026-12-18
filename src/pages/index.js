@@ -44,12 +44,7 @@ export const query = graphql`
       sort: { year: DESC }
     ) {
       nodes {
-        title
-        shortVenue
-        year
-        figure
-        summary
-        summaryZh
+        ...PaperFields
       }
     }
   }

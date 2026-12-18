@@ -190,6 +190,52 @@ for (const language of ["en", "zh"]) {
     );
   });
 
+  test(`${language}: full and selected papers keep figures, authors and resources`, () => {
+    const home = html(`${prefix}/`);
+    const page = html(`${prefix}/publications/`);
+    const papers = require("../content/json/publications.json");
+    const repo = home("#projects h3 a").first().attr("href");
+    for (const paper of papers) {
+      const row = page(`article#${paper.figure}`);
+      assert.equal(row.find(".authors").text(), paper.authors);
+      assert.equal(row.find(".authors strong").text(), "Chen Huang");
+      assert.equal(
+        row.find("dialog a").first().attr("href"),
+        paper.figureSource,
+      );
+      assert.equal(
+        row.find("button img").attr("src"),
+        `/publications/${paper.figure}.webp`,
+      );
+      for (const { href } of paper.links) {
+        assert.equal(row.find(`a[href="${href}"]`).length > 0, true);
+      }
+      const selected = home(`article#${paper.figure}`);
+      if (selected.length) {
+        assert.equal(
+          selected.find("h3 a").attr("href"),
+          `${prefix}/publications/#${paper.figure}`,
+        );
+        assert.equal(selected.find(".authors").text(), paper.authors);
+        assert.equal(
+          selected.find("button img").attr("src"),
+          row.find("button img").attr("src"),
+        );
+      }
+    }
+    for (const site of [home, page]) {
+      assert.equal(site(`#zap a[href="${repo}"]`).length, 1);
+      assert.equal(
+        site("#zap .star-count span").text(),
+        home("#projects .stars").first().text().slice(1),
+      );
+    }
+    assert.equal(
+      page("#bridge footer a[href*='news.cn']").attr("href"),
+      home("#news-list .coverage").attr("href"),
+    );
+  });
+
   test(`${language}: patent rows link to their drawings and source pages`, () => {
     const patents = require(
       `../content/json/patents${language === "zh" ? "_zh" : ""}.json`,

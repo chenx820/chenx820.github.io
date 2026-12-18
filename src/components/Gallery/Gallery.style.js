@@ -81,7 +81,7 @@ export const GalleryHeader = styled.header`
     border-radius: 32px;
     padding: 10px 17px;
     cursor: pointer;
-    font: 700 0.94rem/1.2 ${(p) => p.theme.secondaryFontFamily};
+    font: 600 0.94rem/1.2 ${(p) => p.theme.secondaryFontFamily};
   }
   button[aria-pressed="true"] {
     color: ${(p) => p.theme.textColor};
@@ -212,7 +212,7 @@ export const MomentGrid = styled.div`
   }
   .place {
     margin-top: 11px;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.97rem;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -436,7 +436,7 @@ export const MapCanvas = styled.svg`
     fill: ${(p) => p.theme.secondaryColor};
     font-family: ${(p) => p.theme.fontFamily};
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 600;
     pointer-events: none;
   }
   .marker-label {
@@ -447,7 +447,7 @@ export const MapCanvas = styled.svg`
     stroke-linejoin: round;
     font-family: ${(p) => p.theme.fontFamily};
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 600;
     pointer-events: none;
   }
   .map-marker:hover .marker-halo,
@@ -643,7 +643,7 @@ export const PhotoCard = styled.button`
     align-items: center;
     gap: 3px 12px;
     padding: 10px 5px 0;
-    font: 700 0.9rem/1.5 ${(p) => p.theme.secondaryFontFamily};
+    font: 600 0.9rem/1.5 ${(p) => p.theme.secondaryFontFamily};
     time {
       color: ${(p) => p.theme.mutedColor};
       font-size: 0.8rem;

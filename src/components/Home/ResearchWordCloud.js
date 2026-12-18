@@ -18,7 +18,7 @@ const Cloud = styled.nav`
   }
   a:nth-child(3n + 1) {
     font-size: 1.32em;
-    font-weight: 700;
+    font-weight: 600;
   }
   a:nth-child(3n + 2) {
     font-size: 1.12em;

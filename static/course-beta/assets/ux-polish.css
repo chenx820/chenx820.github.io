@@ -24,8 +24,8 @@ html{scroll-padding-bottom:120px}
 #app button.opt:disabled:not([aria-busy="true"]){opacity:1;cursor:default}
 #app .opt.right{--button-bg:var(--grass-3);--button-fg:var(--ink);border-color:var(--grass-9);box-shadow:inset 0 0 0 1px var(--grass-9)}
 #app .opt.wrong{--button-bg:var(--red-3);--button-fg:var(--ink);border-color:var(--red-9);box-shadow:inset 0 0 0 1px var(--red-9)}
-#app .opt.right .mark{color:var(--grass-11);font-weight:700}
-#app .opt.wrong .mark{color:var(--red-11);font-weight:700}
+#app .opt.right .mark{color:var(--grass-11);font-weight:600}
+#app .opt.wrong .mark{color:var(--red-11);font-weight:600}
 #app .opt.tried{--button-bg:var(--red-2);--button-fg:var(--muted);border-color:var(--red-7);text-decoration:line-through;text-decoration-color:var(--red-8)}
 #app .opt.tried .mark{color:var(--red-11);text-decoration:none}
 #app .opt.tried.wrong{--button-fg:var(--ink);text-decoration:none}

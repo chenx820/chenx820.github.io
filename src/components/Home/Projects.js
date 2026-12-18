@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import { useTranslation } from "gatsby-plugin-react-i18next";
+import { zapProject } from "../../data/publicationResources";
 import { gateManager } from "../Research/areas";
 import { SectionHeading } from "./Home.style";
 import baqis from "@src/static/institutions/baqis-quantum.jpg";
@@ -85,12 +86,9 @@ const ProjectList = styled.section`
 // GitHub stargazer counts checked on 2026-12-16.
 const projects = [
   {
-    id: "zap",
-    title: "ZAP",
+    ...zapProject,
     owner: "BAQIS-Quantum",
     avatar: baqis,
-    repository: "BAQIS-Quantum/neutral-atom-compilation",
-    stars: 7,
   },
   {
     id: "fatqat",

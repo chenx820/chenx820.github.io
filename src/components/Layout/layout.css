@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&family=Noto+Serif+SC:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@600&family=Noto+Serif+SC:wght@400;700&display=swap");
 
 html {
   font-family: sans-serif;
@@ -57,7 +57,7 @@ abbr[title] {
 b,
 strong {
   font-weight: inherit;
-  font-weight: bolder;
+  font-weight: 600;
 }
 dfn {
   font-style: italic;
@@ -116,7 +116,7 @@ textarea {
   margin: 0;
 }
 optgroup {
-  font-weight: 700;
+  font-weight: 600;
 }
 button,
 input {
@@ -254,7 +254,7 @@ h1 {
     "Noto Sans SC",
     "Microsoft YaHei",
     sans-serif;
-  font-weight: bold;
+  font-weight: 600;
   text-rendering: optimizeLegibility;
   font-size: 2.25rem;
   line-height: 1.1;
@@ -285,7 +285,7 @@ h2 {
     "Noto Sans SC",
     "Microsoft YaHei",
     sans-serif;
-  font-weight: bold;
+  font-weight: 600;
   text-rendering: optimizeLegibility;
   font-size: 1.62671rem;
   line-height: 1.1;
@@ -316,7 +316,7 @@ h3 {
     "Noto Sans SC",
     "Microsoft YaHei",
     sans-serif;
-  font-weight: bold;
+  font-weight: 600;
   text-rendering: optimizeLegibility;
   font-size: 1.38316rem;
   line-height: 1.1;
@@ -347,7 +347,7 @@ h4 {
     "Noto Sans SC",
     "Microsoft YaHei",
     sans-serif;
-  font-weight: bold;
+  font-weight: 600;
   text-rendering: optimizeLegibility;
   font-size: 1rem;
   line-height: 1.1;
@@ -378,7 +378,7 @@ h5 {
     "Noto Sans SC",
     "Microsoft YaHei",
     sans-serif;
-  font-weight: bold;
+  font-weight: 600;
   text-rendering: optimizeLegibility;
   font-size: 0.85028rem;
   line-height: 1.1;
@@ -409,7 +409,7 @@ h6 {
     "Noto Sans SC",
     "Microsoft YaHei",
     sans-serif;
-  font-weight: bold;
+  font-weight: 600;
   text-rendering: optimizeLegibility;
   font-size: 0.78405rem;
   line-height: 1.1;
@@ -589,16 +589,16 @@ address {
   margin-bottom: 1.45rem;
 }
 b {
-  font-weight: bold;
+  font-weight: 600;
 }
 strong {
-  font-weight: bold;
+  font-weight: 600;
 }
 dt {
-  font-weight: bold;
+  font-weight: 600;
 }
 th {
-  font-weight: bold;
+  font-weight: 600;
 }
 li {
   margin-bottom: calc(1.45rem / 2);

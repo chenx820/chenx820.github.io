@@ -22,7 +22,7 @@ const HomeFooter = styled(Wrapper)`
   color: ${(p) => p.theme.mutedColor};
   font: 0.94rem ${(p) => p.theme.secondaryFontFamily};
   a {
-    font-weight: 700;
+    font-weight: 600;
     white-space: nowrap;
   }
   a:first-letter {

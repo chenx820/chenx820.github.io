@@ -33,7 +33,7 @@ const Grid = styled.div`
     left: 50%;
     z-index: 6;
     padding: 15px 40px;
-    font-weight: bold;
+    font-weight: 600;
     transform: translateX(-50%);
   }
   max-height: ${(p) => (p.showAll ? "100%" : p.collapseHeight)};

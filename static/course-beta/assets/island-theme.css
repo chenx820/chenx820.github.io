@@ -332,7 +332,7 @@ select,input[type=url],input[type=text],input[type=number] {
   line-height:1.35;
   letter-spacing:0;
   margin:0 0 12px;
-  font-weight:calc(650 - var(--weight-offset))
+  font-weight:calc(600 - var(--weight-offset))
 }
 .island-intro p {
   font-size:16px;
@@ -444,7 +444,7 @@ select,input[type=url],input[type=text],input[type=number] {
   box-shadow:0 3px 0 var(--map-wood-shade);
   color:var(--map-wood-dark);
   font-size:12px;
-  font-weight:700;
+  font-weight:600;
   cursor:pointer
 }
 @media (hover:hover) {

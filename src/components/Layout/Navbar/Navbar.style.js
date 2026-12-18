@@ -18,7 +18,7 @@ export const NavContent = styled.div`
   display: flex;
   align-items: center;
   gap: 24px;
-  font: 700 1rem ${(p) => p.theme.secondaryFontFamily};
+  font: 600 1rem ${(p) => p.theme.secondaryFontFamily};
   .logo {
     margin-right: auto;
   }

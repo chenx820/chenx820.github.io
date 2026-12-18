@@ -1,7 +1,7 @@
 {
     "global": {
         "name": "Chen Huang",
-        "description": "Chen Huang’s personal website: quantum computing research, publications, course notes, and photography.",
+        "description": "Chen Huang’s personal website",
         "job-title": "PhD Student in Computer Science and Engineering",
         "affiliation": "The Chinese University of Hong Kong"
     },
@@ -26,7 +26,7 @@
         "close-menu": "Close menu"
     },
     "home": {
-        "other-name": "黄晨",
+        "other-name": "黄 晨",
         "focus": "My research focuses on quantum compilation and quantum computer architecture, particularly hardware–software co-design for neutral-atom systems. I worked in <lab>LIANG LAB</lab> under the supervision of Prof. <advisor>Zhiding Liang</advisor>.",
         "background": "I earned a B.S. in physics from HUST and an M.S. in physics from Imperial College London. My hands-on experience spans the quantum computing stack, from device characterization to compiler design. I’ve measured charge noise in silicon quantum dots, written Python tools to control lab instruments, and automated calibration for trapped-ion systems.",
         "news": "News",
@@ -48,9 +48,9 @@
         "bio": "<p>Hi, I'm Chen, a PhD student in Computer Science and Engineering at <cuhk><strong>The Chinese University of Hong Kong (CUHK)</strong></cuhk>. My research focuses on quantum compilation for neutral-atom systems and hardware-software co-design.<br/><br/>I am interested in advancing quantum computing through both theory and experiment. My training in physics has provided me with a strong theoretical foundation and hands-on experience with neutral atoms, trapped ions, and semiconductor qubits.</p>",
         "bridge-coverage": "Coverage by Xinhuanet",
         "news": [
-            "2026-11-02 My first-author paper BRIDGE was accepted at HPCA 2027. See you in Salt Lake City!",
+            "2026-11-02 My first-author paper BRIDGE was accepted at HPCA 2027! See you in Salt Lake City!",
             "2026-08-01 I started my PhD in Computer Science and Engineering at CUHK.",
-            "2026-05-21 My first-author paper ZAP was accepted by IEEE Transactions on Quantum Engineering.",
+            "2026-05-21 My first-author paper ZAP was accepted by IEEE Transactions on Quantum Engineering!",
             "2026-02-24 A co-first-author paper was accepted by DAC 2026!",
             "2026-02-02 I started my research assistantship at CUHK CSE.",
             "2026-01-26 I received the official PhD offer from CUHK CSE. Next stop, Hong Kong!",
@@ -67,7 +67,7 @@
         "links": "Links & Resources",
         "current": "Current research",
         "past": "Past research",
-        "thesis": "Master’s thesis",
+        "thesis": "Master's thesis",
         "viva": "Viva slides",
         "slides": "Presentation",
         "papers": "Related papers",
@@ -123,6 +123,11 @@
     },
     "publications": {
         "title": "Publications",
+        "show-authors": "Show all authors",
+        "hide-authors": "Collapse author list",
+        "code": "Code",
+        "featured": "Featured by",
+        "xinhuanet": "Xinhuanet",
         "equal": "Equal contribution",
         "corresponding": "Corresponding author",
         "all": "All",

@@ -41,23 +41,7 @@ export const query = graphql`
     }
     allPublicationsJson(sort: { year: DESC }) {
       nodes {
-        kind
-        title
-        authors
-        shortVenue
-        figure
-        figureNumber
-        figureSource
-        summary
-        summaryZh
-        venue
-        year
-        status
-        bibtex
-        links {
-          href
-          label
-        }
+        ...PaperFields
       }
     }
     allPatentsJson(sort: { date: DESC }) {

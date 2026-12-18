@@ -19,7 +19,7 @@ const Index = styled.section`
     padding-top: 26px;
   }
   > a {
-    font: 700 0.94rem ${(p) => p.theme.secondaryFontFamily};
+    font: 600 0.94rem ${(p) => p.theme.secondaryFontFamily};
     display: inline-block;
     margin-bottom: 16px;
   }
@@ -29,7 +29,7 @@ const Index = styled.section`
     border: none;
     padding: 6px 0;
     color: ${(p) => p.theme.primaryTextColor};
-    font: 700 0.94rem ${(p) => p.theme.secondaryFontFamily};
+    font: 600 0.94rem ${(p) => p.theme.secondaryFontFamily};
   }
   button:hover {
     text-decoration: underline;
@@ -42,7 +42,7 @@ const Heading = styled.h1`
   letter-spacing: -0.035em;
   margin: 0;
   span {
-    font: 700 1.12rem ${(p) => p.theme.secondaryFontFamily};
+    font: 600 1.12rem ${(p) => p.theme.secondaryFontFamily};
     color: ${(p) => p.theme.mutedColor};
     vertical-align: middle;
     margin-left: 12px;
@@ -84,7 +84,7 @@ const Controls = styled.div`
   }
   select {
     appearance: none;
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.92rem;
     cursor: pointer;
     padding-right: 30px;

@@ -224,7 +224,7 @@ const Authors = styled.p`
   opacity: 0.85;
 
   strong {
-    font-weight: 700;
+    font-weight: 600;
     opacity: 1;
   }
 `;
