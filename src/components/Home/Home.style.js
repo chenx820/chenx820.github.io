@@ -16,9 +16,9 @@ export const HomeWrapper = styled.div`
 
 export const Intro = styled.section`
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 232px;
+  grid-template-columns: 23% minmax(0, 1fr);
   align-items: center;
-  column-gap: clamp(26px, 5vw, 60px);
+  column-gap: clamp(24px, 3.5vw, 38px);
   margin-bottom: 48px;
   h1 {
     margin: 0;
@@ -47,10 +47,9 @@ export const Intro = styled.section`
     max-width: 100%;
   }
   .portrait {
-    grid-area: 1 / 2 / 3 / 3;
-    justify-self: center;
-    width: 211px;
-    height: 225px;
+    grid-area: 1 / 1 / 3 / 2;
+    width: 100%;
+    aspect-ratio: 211 / 225;
     border-radius: 18px;
     object-fit: cover;
   }
@@ -76,10 +75,9 @@ export const Intro = styled.section`
     }
   }
   @media (max-width: 900px) {
-    grid-template-columns: minmax(0, 1fr) 152px;
+    grid-template-columns: 144px minmax(0, 1fr);
     .portrait {
-      grid-area: 1/2;
-      width: 144px;
+      grid-area: 1 / 1;
       height: 155px;
     }
     .details {
@@ -87,8 +85,8 @@ export const Intro = styled.section`
     }
   }
   @media (max-width: 600px) {
-    grid-template-columns: minmax(0, 1fr) 86px;
-    column-gap: 10px;
+    grid-template-columns: 86px minmax(0, 1fr);
+    column-gap: 18px;
     margin-bottom: 31px;
     h1 {
       font-size: clamp(1.45rem, 7vw, 2rem);
@@ -103,7 +101,6 @@ export const Intro = styled.section`
       margin-top: 6px;
     }
     .portrait {
-      width: 86px;
       height: 99px;
       border-radius: 10px;
     }

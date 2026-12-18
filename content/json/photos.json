@@ -52,9 +52,17 @@
           "en": "Epping Forest",
           "zh": "埃平森林"
         },
+        "headline": {
+          "en": "A hike in Epping Forest 🥾🌳🐿️🍄",
+          "zh": "去埃平森林徒步 🥾🌳🐿️🍄"
+        },
+        "excerpt": {
+          "en": "One turn and suddenly there’s a lake.",
+          "zh": "拐个弯，眼前忽然就是一片湖。"
+        },
         "body": {
-          "en": "Two seasons on one path. The canopy is still green, but two walkers and a little dog are already ankle-deep in autumn.",
-          "zh": "十月的森林有两种季节。抬头看，树叶还是绿的。低头看，两个人和一只小狗已经走进了秋天。"
+          "en": "Epping Forest is on the outskirts of London. The Central line took me straight there in an hour.\n\nHiking in the woods feels so different from a stroll in the park. One minute you’re walking along a wide path carpeted with fallen leaves. You turn a corner and suddenly there’s a lake, or a whole meadow stretching out in front of you. A squirrel might come darting down a tree. Sometimes you spot the oddest-looking mushrooms by the path.",
+          "zh": "埃平森林在伦敦近郊，坐地铁 Central 线，一小时直达。\n\n在森林里徒步，和在公园里散步的感觉完全不同。踩着满地的落叶，沿着林间大道往前走，说不定在哪个路口拐个弯，眼前忽然就是一片湖，或是一大片草地。会有松鼠突然从树上蹿下来，有时候也会在路边发现长相怪异的蘑菇。"
         },
         "photos": [
           {
@@ -208,9 +216,13 @@
           "en": "Copenhagen",
           "zh": "哥本哈根"
         },
+        "excerpt": {
+          "en": "I first heard of Copenhagen through quantum mechanics.",
+          "zh": "我第一次听说哥本哈根，是在学量子力学的时候。"
+        },
         "body": {
-          "en": "In the archway, everyone is a silhouette. A few more steps and they’re back in colour against the red buildings across the courtyard.",
-          "zh": "穿过拱门之前，人都成了剪影。往前几步，就走进了对面那一整排红房子里。"
+          "en": "The first time I heard the name Copenhagen was in the Copenhagen interpretation of quantum mechanics. Back then I didn’t even know it was the capital of Denmark, the land of fairy tales. Bohr and Heisenberg worked together at the Institute for Theoretical Physics in Copenhagen, and their discussions helped shape that interpretation. That connection was a big part of the city’s appeal for me, and the main reason I wanted to come and wander around.\n\nAs soon as I got off the plane, something went wrong with my mobile service and I had no data at all. Somehow I found my way to where I was staying with a paper map I’d picked up at the airport (a very abstract cartoon version) 🙇🏻‍♀️\n\nOut for a walk that night 🚶‍♀️, I had a feeling the city and I were kindred spirits. There’s something a little aloof about Copenhagen that suits me. The streets were wide, clean and quiet, and I felt safe. It had been such a long, long time since I’d felt this relaxed walking around at night.",
+          "zh": "我第一次听说哥本哈根，是因为量子力学里的「哥本哈根诠释」。那时我还不知道，这里是「童话王国」丹麦的首都。想到波尔和海森堡当年就在哥本哈根理论物理研究所共事，一起发展了这一诠释，我对这座城市就多了一份向往。这也是我想来哥本哈根逛逛的主要原因。\n\n刚下飞机，手机运营商就出了点问题，完全没有移动数据。靠着在机场领的纸质地图（卡通抽象版），居然找到了住处 🙇🏻‍♀️\n\n夜晚在街上漫步 🚶‍♀️，果然觉得自己的灵魂和这座城市冷淡的气质很契合。街道宽敞、干净又安静，走在路上也很有安全感。很久很久没有这么放松地走夜路了～"
         },
         "photos": [
           {

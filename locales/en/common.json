@@ -6,7 +6,7 @@
         "affiliation": "The Chinese University of Hong Kong"
     },
     "regions": {
-        "hk": "Hong Kong",
+        "hk": "Hong Kong (China)",
         "gb": "United Kingdom",
         "cn": "China"
     },
@@ -33,6 +33,19 @@
         "all-news": "All news",
         "selected": "Selected publications",
         "all": "View all",
+        "visitors": {
+            "summary_one": "{{count, number}} visitor in the last 30 days",
+            "summary_other": "{{count, number}} visitors in the last 30 days",
+            "users": "Unique visitors",
+            "views": "Page views",
+            "countries": "Countries & regions",
+            "period": "Last 30 days · through {{date}}",
+            "distribution": "Visitors by country or region",
+            "more": "Show all {{total}}",
+            "less": "Show fewer",
+            "low": "Fewer",
+            "high": "More"
+        },
         "projects": {
             "title": "Projects",
             "zap": "A compiler for zoned neutral-atom arrays. It looks ahead to find atoms that can stay in place for the next gate.",

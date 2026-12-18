@@ -1,0 +1,47 @@
+name: Visitor statistics
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: visitor-stats
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'chenx820/chenx820.github.io' && vars.GA4_PROPERTY_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "google-auth[requests]>=2.38,<3"
+      - name: Read aggregate reports
+        env:
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+        run: python scripts/visitors.py
+      - name: Publish only the validated snapshot
+        run: |
+          mv visitors.json "$RUNNER_TEMP/visitors.json"
+          if git ls-remote --exit-code --heads origin refs/heads/visitor-stats; then
+            git fetch --depth=1 origin refs/heads/visitor-stats
+            git switch -c visitor-stats FETCH_HEAD
+          else
+            git switch --orphan visitor-stats
+          fi
+          cp "$RUNNER_TEMP/visitors.json" visitors.json
+          git add visitors.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Refresh homepage visitor statistics"
+            git push origin HEAD:refs/heads/visitor-stats
+          fi

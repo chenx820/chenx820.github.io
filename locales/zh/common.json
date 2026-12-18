@@ -6,7 +6,7 @@
     "affiliation": "香港中文大学"
   },
   "regions": {
-    "hk": "香港",
+    "hk": "中国香港",
     "gb": "英国",
     "cn": "中国"
   },
@@ -33,6 +33,18 @@
     "all-news": "全部动态",
     "selected": "代表论文",
     "all": "查看全部",
+    "visitors": {
+      "summary": "近 30 天有 {{count, number}} 位访客",
+      "users": "独立访客",
+      "views": "浏览量",
+      "countries": "国家和地区",
+      "period": "截至 {{date}} 的近 30 天",
+      "distribution": "各国家和地区的访客数",
+      "more": "查看全部 {{total}} 个地区",
+      "less": "收起",
+      "low": "少",
+      "high": "多"
+    },
     "projects": {
       "title": "项目",
       "zap": "面向分区中性原子阵列的编译器。通过预判后续量子门的需求，让部分原子留在原位，减少往返搬运。",

@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { useI18next, useTranslation } from "gatsby-plugin-react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Wrapper from "@common/Wrapper";
+import Visitors from "../Home/Visitors";
 import NavLinks from "./Navbar/NavLinks";
 
 import logo from "@src/static/chen-orange.svg";
@@ -16,9 +17,10 @@ const FooterWrapper = styled.footer`
 const HomeFooter = styled(Wrapper)`
   max-width: 940px;
   display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 24px;
   color: ${(p) => p.theme.mutedColor};
   font: 0.94rem ${(p) => p.theme.secondaryFontFamily};
   a {
@@ -30,6 +32,12 @@ const HomeFooter = styled(Wrapper)`
   }
   @media ${(p) => p.theme.media.mobile} {
     font-size: 0.82rem;
+    column-gap: 8px;
+    > span {
+      flex: 1;
+      min-width: 0;
+      text-wrap: balance;
+    }
   }
 `;
 
@@ -116,6 +124,7 @@ const Footer = () => {
           <span>
             {t("footer.copyright", { year: new Date().getFullYear() })}
           </span>
+          <Visitors />
           <a href="#home">{t("nav.back-to-top")} ↑</a>
         </HomeFooter>
       </FooterWrapper>

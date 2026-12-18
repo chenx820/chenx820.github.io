@@ -1,5 +1,6 @@
 import React from "react";
 import styled from "styled-components";
+import { useTranslation } from "gatsby-plugin-react-i18next";
 import RegionFlag from "./RegionFlag";
 import baidu from "@src/static/institutions/baidu.png";
 import cuhk from "@src/static/institutions/cuhk.png";
@@ -91,13 +92,14 @@ const Location = styled.span`
 `;
 
 const InlineNames = ({ children }) => {
+  const { t } = useTranslation();
   return children.split(names).map((text, i) => {
     const region = locations.get(text);
     if (region) {
       return (
         <Location key={i}>
           <RegionFlag code={region} />
-          {text}
+          {region === "hk" ? t("regions.hk") : text}
         </Location>
       );
     }
