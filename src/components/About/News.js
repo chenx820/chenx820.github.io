@@ -21,6 +21,15 @@ const List = styled.ul`
     font-size: 0.94rem;
     font-variant-numeric: tabular-nums;
   }
+  .coverage {
+    display: block;
+    width: fit-content;
+    color: ${(p) => p.theme.mutedColor};
+    font-size: 0.85em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
   @media (max-width: 600px) {
     margin: 12px 0 30px;
     li {
@@ -81,6 +90,14 @@ const News = () => {
                       <InlineNames key={i}>{part}</InlineNames>
                     ),
                   )}
+                {item.includes("BRIDGE") && (
+                  <a
+                    className="coverage"
+                    href="https://www.news.cn/liangzi/20261201/99904e74ab3b4652b4b5a7eb1a2e0055/c.html"
+                  >
+                    {t("about.bridge-coverage")}
+                  </a>
+                )}
               </span>
             </li>
           );

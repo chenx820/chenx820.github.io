@@ -1,6 +1,6 @@
 import React from "react";
 import styled from "styled-components";
-import { Link, useTranslation } from "gatsby-plugin-react-i18next";
+import { useTranslation } from "gatsby-plugin-react-i18next";
 import { gateManager } from "../Research/areas";
 import { SectionHeading } from "./Home.style";
 import baqis from "@src/static/institutions/baqis-quantum.jpg";
@@ -12,10 +12,10 @@ const ProjectList = styled.section`
   article {
     position: relative;
     display: grid;
-    grid-template-columns: 1.3fr 1fr 110px 66px;
+    grid-template-columns: 1.2fr 1fr 54px;
     align-items: center;
-    gap: 20px;
-    padding: 13px 0;
+    gap: 16px;
+    padding: 8px 0;
     border-bottom: 1px solid ${(p) => p.theme.borderColor};
   }
   article:hover,
@@ -24,7 +24,7 @@ const ProjectList = styled.section`
   }
   h3 {
     margin: 0;
-    font-size: 1.06rem;
+    font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: -0.025em;
   }
@@ -40,7 +40,7 @@ const ProjectList = styled.section`
     gap: 8px;
     color: ${(p) => p.theme.mutedColor};
     font:
-      0.84rem/1.5 ui-monospace,
+      0.78rem/1.4 ui-monospace,
       monospace;
     white-space: nowrap;
   }
@@ -48,27 +48,24 @@ const ProjectList = styled.section`
     border-radius: 50%;
     box-shadow: 0 0 0 1px ${(p) => p.theme.borderColor};
   }
-  .resource {
-    position: relative;
-    justify-self: start;
-    font: 700 0.9rem/1.5 ${(p) => p.theme.secondaryFontFamily};
-  }
   .stars {
     position: relative;
+    display: inline-grid;
+    grid-template-columns: max-content 2ch;
+    text-align: right;
     justify-self: end;
     gap: 5px;
   }
   .stars span {
-    font: 1.15rem/1 sans-serif;
+    font: 1.05rem/1 sans-serif;
   }
-  @media (max-width: 850px) {
+  @media (max-width: 480px) {
     article {
       grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-rows: auto auto;
-      gap: 4px 10px;
+      gap: 2px 10px;
     }
     h3 {
-      font-size: 1rem;
+      font-size: 0.9rem;
     }
     small {
       grid-area: 2 / 1;
@@ -80,12 +77,7 @@ const ProjectList = styled.section`
       height: 16px;
     }
     .stars {
-      grid-area: 1 / 2;
-    }
-    .resource {
-      grid-area: 2 / 2;
-      justify-self: end;
-      font-size: 0.84rem;
+      grid-area: 1 / 2 / 3 / 3;
     }
   }
 `;
@@ -99,8 +91,6 @@ const projects = [
     avatar: baqis,
     repository: "BAQIS-Quantum/neutral-atom-compilation",
     stars: 7,
-    resource: "paper",
-    href: "/research/zap_tqe_2026.pdf",
   },
   {
     id: "fatqat",
@@ -109,8 +99,6 @@ const projects = [
     avatar: spaceqat,
     repository: "spaceqat/fatqat",
     stars: 90,
-    resource: "docs",
-    href: "https://fatqat.readthedocs.io/en/latest/",
   },
   {
     id: "education",
@@ -118,7 +106,6 @@ const projects = [
     avatar: spaceqat,
     repository: "spaceqat/courses",
     stars: 0,
-    resource: "course",
     href: "https://space-qat.com/courses/intro/",
   },
   {
@@ -126,8 +113,6 @@ const projects = [
     owner: "chenx820",
     avatar: chen,
     stars: 2,
-    resource: "research",
-    href: "/research/charge-noise-in-semiconductor-qubits/#Gate-Manager",
   },
 ];
 
@@ -138,51 +123,39 @@ export default function Projects() {
       <SectionHeading>
         <h2 id="projects-heading">{t("home.projects.title")}</h2>
       </SectionHeading>
-      {projects.map(
-        ({ id, title, repository, owner, avatar, href, resource, stars }) => {
-          const name = title || t("home.projects.education-title");
-          const github = `https://github.com/${repository}`;
-          const isCourse = resource === "course";
-          return (
-            <article key={id}>
-              <h3>
-                <a
-                  href={isCourse ? href : github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={isCourse ? name : `${name} GitHub`}
-                  title={t(`home.projects.${id}`)}
-                >
-                  {name}
-                </a>
-              </h3>
-              <small>
-                <img src={avatar} width="20" height="20" alt="" />
-                {owner}
-              </small>
-              {resource === "research" ? (
-                <Link className="resource" to={href}>
-                  {t("research.title")}
-                </Link>
-              ) : (
-                <a className="resource" href={href}>
-                  {t(`home.projects.${resource}`)}
-                </a>
-              )}
+      {projects.map(({ id, title, repository, owner, avatar, href, stars }) => {
+        const name = title || t("home.projects.education-title");
+        const github = `https://github.com/${repository}`;
+        return (
+          <article key={id}>
+            <h3>
               <a
-                className="stars"
-                href={github}
+                href={href || github}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${name} · ${t("home.projects.stars", { total: stars })}`}
+                aria-label={href ? name : `${name} GitHub`}
+                title={t(`home.projects.${id}`)}
               >
-                <span>☆</span>
-                {stars}
+                {name}
               </a>
-            </article>
-          );
-        },
-      )}
+            </h3>
+            <small>
+              <img src={avatar} width="18" height="18" alt="" />
+              {owner}
+            </small>
+            <a
+              className="stars"
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${name} · ${t("home.projects.stars", { total: stars })}`}
+            >
+              <span>☆</span>
+              {stars}
+            </a>
+          </article>
+        );
+      })}
     </ProjectList>
   );
 }

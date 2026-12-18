@@ -48,22 +48,11 @@ export const Intro = styled.section`
   }
   .portrait {
     grid-area: 1 / 2 / 3 / 3;
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    place-items: center;
-  }
-  .portrait img {
+    justify-self: center;
     width: 211px;
     height: 225px;
     border-radius: 18px;
     object-fit: cover;
-  }
-  .portrait svg {
-    position: absolute;
-    width: 306px;
-    z-index: -1;
-    color: ${(p) => (p.theme.dark ? "#526782" : "#b2cbda")};
   }
   .details p {
     text-wrap: pretty;
@@ -88,18 +77,13 @@ export const Intro = styled.section`
   }
   @media (max-width: 900px) {
     grid-template-columns: minmax(0, 1fr) 152px;
-    .portrait img {
+    .portrait {
+      grid-area: 1/2;
       width: 144px;
       height: 155px;
     }
-    .portrait svg {
-      width: 200px;
-    }
     .details {
       grid-column: 1/-1;
-    }
-    .portrait {
-      grid-area: 1/2;
     }
   }
   @media (max-width: 600px) {
@@ -118,13 +102,10 @@ export const Intro = styled.section`
       line-height: 1.35;
       margin-top: 6px;
     }
-    .portrait img {
+    .portrait {
       width: 86px;
       height: 99px;
       border-radius: 10px;
-    }
-    .portrait svg {
-      width: 112px;
     }
     .details p {
       font-size: 1.06rem;

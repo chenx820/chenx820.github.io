@@ -22,35 +22,7 @@ const About = ({ portrait }) => {
           <InlineNames>{t("global.affiliation")}</InlineNames>
         </p>
       </div>
-      <div className="portrait">
-        <svg aria-hidden="true" viewBox="0 0 306 280">
-          <defs>
-            <pattern
-              id="array"
-              width="22"
-              height="22"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle cx="10" cy="10" r="2.4" fill="currentColor" />
-            </pattern>
-          </defs>
-          <path fill="url(#array)" d="M138 0h168v125H138zM0 171h216v109H0z" />
-          <path
-            d="M164 268H32v-82M274 99V10h-88"
-            stroke="#7fafc5"
-            strokeWidth="1.5"
-            strokeDasharray="3 4"
-            fill="none"
-          />
-          <g fill="#efa337">
-            <circle cx="32" cy="186" r="5" />
-            <circle cx="76" cy="268" r="5" />
-            <circle cx="274" cy="54" r="5" />
-            <circle cx="208" cy="10" r="5" />
-          </g>
-        </svg>
-        <img src={portrait} alt={t("global.name")} />
-      </div>
+      <img className="portrait" src={portrait} alt={t("global.name")} />
       <div className="details">
         <p>
           <Trans

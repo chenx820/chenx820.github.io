@@ -33,7 +33,6 @@
         "all-news": "All news",
         "selected": "Selected publications",
         "all": "View all",
-        "interests": "Research interests",
         "projects": {
             "title": "Projects",
             "zap": "A compiler for zoned neutral-atom arrays. It looks ahead to find atoms that can stay in place for the next gate.",
@@ -41,17 +40,15 @@
             "education": "SpaceQat’s interactive course lets beginners build circuits and explore quantum interference.",
             "education-title": "Quantum Education",
             "gate": "I led the Gate Manager project, building a Python package to automate gate-voltage sweeps and current measurements.",
-            "stars": "{{total}} GitHub stars",
-            "paper": "Paper",
-            "docs": "Docs",
-            "course": "Course"
+            "stars": "{{total}} GitHub stars"
         }
     },
     "about": {
         "title": "About Me",
         "bio": "<p>Hi, I'm Chen, a PhD student in Computer Science and Engineering at <cuhk><strong>The Chinese University of Hong Kong (CUHK)</strong></cuhk>. My research focuses on quantum compilation for neutral-atom systems and hardware-software co-design.<br/><br/>I am interested in advancing quantum computing through both theory and experiment. My training in physics has provided me with a strong theoretical foundation and hands-on experience with neutral atoms, trapped ions, and semiconductor qubits.</p>",
+        "bridge-coverage": "Coverage by Xinhuanet",
         "news": [
-            "2026-11-02 My first-author paper BRIDGE was accepted at HPCA 2027.",
+            "2026-11-02 My first-author paper BRIDGE was accepted at HPCA 2027. See you in Salt Lake City!",
             "2026-08-01 I started my PhD in Computer Science and Engineering at CUHK.",
             "2026-05-21 My first-author paper ZAP was accepted by IEEE Transactions on Quantum Engineering.",
             "2026-02-24 A co-first-author paper was accepted by DAC 2026!",

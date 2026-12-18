@@ -33,7 +33,6 @@
     "all-news": "全部动态",
     "selected": "代表论文",
     "all": "查看全部",
-    "interests": "研究兴趣",
     "projects": {
       "title": "项目",
       "zap": "面向分区中性原子阵列的编译器。通过预判后续量子门的需求，让部分原子留在原位，减少往返搬运。",
@@ -41,17 +40,15 @@
       "education": "在量立方 SpaceQat 的互动课程《量子计算入门》中，学习者可以搭建线路、探索量子干涉，写出第一个量子程序。",
       "education-title": "量子计算教育",
       "gate": "我主导了 Gate Manager 项目，开发了用于自动扫描栅极电压和采集电流数据的 Python 工具。",
-      "stars": "GitHub 星标数 {{total}}",
-      "paper": "论文",
-      "docs": "文档",
-      "course": "进入课程"
+      "stars": "GitHub 星标数 {{total}}"
     }
   },
   "about": {
     "title": "关于我",
     "bio": "<p>我是黄晨，目前在<cuhk><strong>香港中文大学（CUHK）</strong></cuhk>计算机科学与工程系攻读博士学位，研究方向是面向中性原子系统的量子编译与软硬件协同设计。<br/><br/>我希望结合理论与实验，推动量子计算的发展。物理学背景为我打下了扎实的理论基础，也让我积累了中性原子、离子阱和半导体量子比特系统的实验经验。<br/><br/>我也是 <openqi>Open-QI</openqi> 的联合创始人兼首席架构师，负责中性原子量子计算的研发，同时参与 <fatqat>FatQat</fatqat> 的开发。</p>",
+    "bridge-coverage": "新华网报道",
     "news": [
-      "2026-11-02 第一作者论文 BRIDGE 被 HPCA 2027 接收。",
+      "2026-11-02 我的第一作者论文 BRIDGE 被 HPCA 2027 录用。盐湖城见！",
       "2026-08-01 我开始在香港中文大学计算机科学与工程系攻读博士学位。",
       "2026-05-21 第一作者论文 ZAP 被 IEEE Transactions on Quantum Engineering 接收。",
       "2026-02-24 我以共同第一作者身份撰写的中性原子量子线路编译论文被 DAC 2026 接收！",

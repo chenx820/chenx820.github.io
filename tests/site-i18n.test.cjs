@@ -88,6 +88,7 @@ for (const language of ["en", "zh"]) {
     );
     for (const item of projects.toArray()) {
       const row = page(item);
+      assert.equal(row.find("a").length, 2);
       assert.ok(row.find("small img").attr("src"));
       assert.match(row.find(".stars").text(), /^☆\d+$/);
       assert.equal(row.find("h3 a").attr("target"), "_blank");
@@ -106,26 +107,18 @@ for (const language of ["en", "zh"]) {
     );
     assert.deepEqual(
       projects
-        .find("h3 a, .resource")
+        .find("h3 a")
         .toArray()
         .map((link) => page(link).attr("href")),
       [
         "https://github.com/BAQIS-Quantum/neutral-atom-compilation",
-        "/research/zap_tqe_2026.pdf",
         "https://github.com/spaceqat/fatqat",
-        "https://fatqat.readthedocs.io/en/latest/",
-        "https://space-qat.com/courses/intro/",
         "https://space-qat.com/courses/intro/",
         "https://github.com/chenx820/gate-manager",
-        `${prefix}/research/charge-noise-in-semiconductor-qubits/#Gate-Manager`,
       ],
     );
     const education = projects.filter(
       ':has(a[href="https://space-qat.com/courses/intro/"])',
-    );
-    assert.equal(
-      education.find(".resource").text(),
-      language === "zh" ? "进入课程" : "Course",
     );
     assert.equal(
       education.find(".stars").attr("href"),

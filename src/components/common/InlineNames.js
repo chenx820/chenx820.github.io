@@ -45,6 +45,8 @@ const byName = new Map(
 const locations = new Map([
   ["Hong Kong", "hk"],
   ["香港", "hk"],
+  ["Salt Lake City", "us"],
+  ["盐湖城", "us"],
 ]);
 const names = new RegExp(
   `(${[...byName.keys(), ...locations.keys()].join("|")})`,

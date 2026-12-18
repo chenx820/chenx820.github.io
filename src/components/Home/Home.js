@@ -5,7 +5,6 @@ import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import About from "../About/About";
 import News from "../About/News";
 import Projects from "./Projects";
-import ResearchInterests from "./ResearchInterests";
 import { Badge } from "../Publications/PaperList.style";
 import { HomeWrapper, SectionHeading, SelectedPaper } from "./Home.style";
 
@@ -44,7 +43,6 @@ const Home = ({ papers, portrait }) => {
         })}
       </section>
       <Projects />
-      <ResearchInterests />
     </HomeWrapper>
   );
 };

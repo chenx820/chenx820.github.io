@@ -38,6 +38,14 @@ const Layout = ({ children }) => {
     <ThemeProvider theme={currentTheme}>
       <>
         <Helmet>
+          <link
+            rel="preload"
+            href="/fonts/outfit/outfit-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossOrigin="anonymous"
+          />
+          <link rel="stylesheet" href="/fonts/outfit/outfit.css" />
           <link rel="stylesheet" href="/fonts/lxgw-wenkai-screen/result.css" />
         </Helmet>
         <GlobalStyle />
