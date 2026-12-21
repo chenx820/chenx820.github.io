@@ -2,19 +2,18 @@
 
 首页读取 `visitor-stats` 分支中的 `visitors.json`。该分支及历史快照公开，包含截止日期、全站去重访客估计数、浏览量及各国家和地区的访客数，包括访问量很小的地区。没有用户标识、IP、城市、访问时间或访问路径。
 
-## 一次性配置
+## 身份与权限
 
-1. 在 [Google Analytics](https://analytics.google.com/) 中找到网站数据流 `G-6S4PRFFZ9P` 所属的 GA4 媒体资源。在管理页的媒体资源详情中复制纯数字的 Property ID。先确认后台能看到本站的浏览量。
-2. 在 [Google Cloud](https://console.cloud.google.com/apis/library/analyticsdata.googleapis.com) 选择项目，启用 Google Analytics Data API。在[服务账号](https://console.cloud.google.com/iam-admin/serviceaccounts)中创建专用账号，无需授予项目管理权限。
-3. 在 GA4 的媒体资源访问权限管理中，将服务账号邮箱添加为 Viewer（查看者）。在 Google Cloud 的该服务账号密钥页生成 JSON 密钥。请把文件保存在仓库外。
-4. 在仓库的 [Actions Secrets](https://github.com/chenx820/chenx820.github.io/settings/secrets/actions) 添加名为 `GA4_SERVICE_ACCOUNT_JSON` 的 Repository secret，内容为完整 JSON。请勿将密钥放在 Variables、源码、对话或公开文件中。
-5. 在 [Actions Variables](https://github.com/chenx820/chenx820.github.io/settings/variables/actions) 添加名为 `GA4_PROPERTY_ID` 的 Repository variable，值为第一步得到的数字。
+- [Actions 变量](https://github.com/chenx820/chenx820.github.io/settings/variables/actions)中的 `GA4_PROPERTY_ID` 指向本站 GA4 媒体资源。使用纯数字的属性 ID，网站代码中的 `G-` 编号是采集用的衡量 ID。
+- [Google Cloud 项目](https://console.cloud.google.com/iam-admin/workload-identity-pools/pool/website-visitors?project=chen-website-analytics)启用了 Analytics Data API 和 IAM Service Account Credentials API。服务账号 `ga4-visitor-reader` 在 GA4 属性上拥有查看者权限，无需 Google Cloud 项目级角色。
+- [访客统计工作流](https://github.com/chenx820/chenx820.github.io/actions/workflows/visitors.yml)通过 GitHub OIDC 和 Google 工作负载身份联合获取有效期 5 分钟的 Analytics 只读令牌。无需创建或保存服务账号私钥。
+- 身份池 `website-visitors` 的 `github-actions` 提供方将 `assertion.repository_id` 映射到 `google.subject`。仅允许所有者 ID `147047538` 下的仓库 `882593585` 通过 `main` 分支的 `.github/workflows/visitors.yml` 执行定时或手动任务。该主体获准模拟上述服务账号。迁移仓库或重命名工作流时需同步核查提供方条件。
+- 要暂停每日更新，可在 Actions 中停用该工作流。要撤销服务账号的数据访问权限，可在 GA4 媒体资源访问权限管理中移除该查看者。停用或撤权不会删除已公开的历史快照。
 
-[Google 官方接入文档](https://developers.google.com/analytics/devguides/reporting/data/v1/quickstart)
+[Google 身份联合配置说明](https://cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines)
 
-## 首次发布和检查
+## 验证更新
 
-- 将功能代码和工作流同步到主分支，按本站现有的 `./deploy.sh` 流程发布首页。该脚本会处理其他未提交改动，发布前请检查工作区。
 - 在 [Actions](https://github.com/chenx820/chenx820.github.io/actions) 选择 Visitor statistics，选择 main 并执行 Run workflow。任务需要仓库允许 Actions 写入 visitor-stats 分支。未设置 GA4_PROPERTY_ID 时任务会跳过。
 - 确认[汇总文件](https://raw.githubusercontent.com/chenx820/chenx820.github.io/visitor-stats/visitors.json)可读，再查看[英文首页](https://chenx820.github.io/#visitors)和[中文首页](https://chenx820.github.io/zh/#visitors)。GitHub 缓存可能延迟显示。此后每天北京时间 10:17 计划更新，无需重新构建网站。
 - 统计范围为 GA4 媒体资源时区的昨天往前共 30 天，只计入 chenx820.github.io。国家和地区按网络位置估算，未知地区不计入地区数。用户可能跨地区，全站人数单独查询。最近一天可能因 GA4 延迟而修订。

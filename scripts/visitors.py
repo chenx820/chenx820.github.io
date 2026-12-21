@@ -5,6 +5,7 @@ import os
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 
@@ -44,24 +45,20 @@ def snapshot(response, now):
 
 
 def main():
-    from google.auth.transport.requests import AuthorizedSession
-    from google.oauth2.service_account import Credentials
-
     property_id = os.environ["GA4_PROPERTY_ID"]
     if not re.fullmatch("[0-9]+", property_id):
         raise ValueError("GA4_PROPERTY_ID must be the numeric Analytics property ID")
-    key = json.loads(os.environ["GA4_SERVICE_ACCOUNT_JSON"])
-    credentials = Credentials.from_service_account_info(
-        key, scopes=["https://www.googleapis.com/auth/analytics.readonly"]
+    token = os.environ["GA4_ACCESS_TOKEN"]
+    if not token:
+        raise ValueError("Missing GA4 read token")
+    request = Request(
+        f"https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:batchRunReports",
+        data=json.dumps(query()).encode(),
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
     )
-    with AuthorizedSession(credentials) as client:
-        now = datetime.now(ZoneInfo("UTC"))
-        result = client.post(
-            f"https://analyticsdata.googleapis.com/v1beta/properties/{property_id}:batchRunReports",
-            json=query(), timeout=45,
-        )
-        result.raise_for_status()
-        data = snapshot(result.json(), now)
+    now = datetime.now(ZoneInfo("UTC"))
+    with urlopen(request, timeout=45) as response:
+        data = snapshot(json.load(response), now)
     Path("visitors.json").write_text(json.dumps(data, sort_keys=True) + "\n")
 
 

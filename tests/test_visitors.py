@@ -1,7 +1,11 @@
+import io
+import json
+import os
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timezone
 
-from scripts.visitors import query, snapshot
+from scripts.visitors import main, query, snapshot
 
 
 class VisitorStatistics(unittest.TestCase):
@@ -11,6 +15,29 @@ class VisitorStatistics(unittest.TestCase):
             "metadata": {"timeZone": "Asia/Shanghai"},
             "rows": [{"metricValues": [{"value": "8"}, {"value": "41"}]}],
         }
+
+    @patch.dict(os.environ, GA4_PROPERTY_ID="123", GA4_ACCESS_TOKEN="test-only")
+    @patch("scripts.visitors.Path.write_text")
+    @patch("scripts.visitors.urlopen")
+    def test_token_used_for_request_only(self, open_report, write):
+        response = {"reports": [self.totals, {}]}
+        open_report.return_value = io.BytesIO(json.dumps(response).encode())
+        main()
+        request = open_report.call_args.args[0]
+        self.assertEqual(request.full_url,
+                         "https://analyticsdata.googleapis.com/v1beta/properties/123:batchRunReports")
+        self.assertEqual(request.get_header("Authorization"), "Bearer test-only")
+        self.assertEqual(json.loads(request.data), query())
+        public = json.loads(write.call_args.args[0])
+        self.assertEqual(set(public), {"through", "users", "views", "countries"})
+        self.assertNotIn("test-only", json.dumps(public))
+
+    @patch.dict(os.environ, GA4_PROPERTY_ID="123", GA4_ACCESS_TOKEN="")
+    @patch("scripts.visitors.urlopen")
+    def test_missing_token_stops_before_request(self, open_report):
+        with self.assertRaisesRegex(ValueError, "Missing GA4 read token"):
+            main()
+        open_report.assert_not_called()
 
     def test_reports_use_same_site_and_window(self):
         totals, regions = query()["requests"]
