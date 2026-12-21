@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import { useI18next, useTranslation } from "gatsby-plugin-react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGlobe, faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { faGlobe, faChevronUp } from "@fortawesome/free-solid-svg-icons";
 
 const snapshot =
   "https://raw.githubusercontent.com/chenx820/chenx820.github.io/visitor-stats/visitors.json";
@@ -38,12 +38,32 @@ const Summary = styled.button`
   }
 `;
 
+const rise = keyframes`
+  from { opacity: 0; transform: translateY(8px); }
+`;
+
 const Details = styled.div`
-  order: 2;
-  scroll-margin-bottom: 24px;
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  z-index: 10;
   width: 100%;
-  max-width: 600px;
-  margin: 12px auto 0;
+  max-width: 640px;
+  max-height: calc(100vh - 200px);
+  max-height: calc(100dvh - 200px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px;
+  border: 1px solid ${(p) => p.theme.borderColor};
+  border-radius: 12px;
+  background: ${(p) => p.theme.bgColor};
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  animation: ${rise} 160ms ease-out;
+  @media (max-width: 860px) {
+    left: 0;
+    margin-inline: auto;
+    padding: 14px;
+  }
   font-size: 0.84rem;
   text-align: center;
   --land: ${(p) => (p.theme.dark ? "#394153" : "#e0e6eb")};
@@ -55,7 +75,7 @@ const Details = styled.div`
     justify-content: center;
     flex-wrap: wrap;
     gap: 4px 18px;
-    margin: 6px 0 16px;
+    margin-bottom: 16px;
     color: ${(p) => p.theme.textColor};
     font-variant-numeric: tabular-nums;
   }
@@ -179,6 +199,7 @@ export default function Visitors() {
   const { t } = useTranslation();
   const { language } = useI18next();
   const [data, setData] = useState(null);
+  const summary = useRef(null);
   const details = useRef(null);
   const [open, setOpen] = useState(false);
   const [regions, setRegions] = useState(null);
@@ -205,7 +226,6 @@ export default function Visitors() {
 
   useEffect(() => {
     if (!open) return;
-    details.current.scrollIntoView({ block: "nearest" });
     if (!regions && Object.keys(data.countries).length) {
       import("./visitorMap.json")
         .then(({ default: map }) => setRegions(map.regions))
@@ -213,18 +233,34 @@ export default function Visitors() {
     }
   }, [open, data, regions]);
 
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event) {
+      if (event.type === "keydown") {
+        if (event.key !== "Escape") return;
+        summary.current.focus({ preventScroll: true });
+      } else if (
+        summary.current.contains(event.target) ||
+        details.current.contains(event.target)
+      ) {
+        return;
+      }
+      setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", dismiss);
+    };
+  }, [open]);
+
   if (!data) return null;
-  const { users, views, countries, through } = data;
+  const { users, views, countries } = data;
   const rows = Object.entries(countries).sort((a, b) => b[1] - a[1]);
   const maximum = rows[0]?.[1] || 1;
   const format = new Intl.NumberFormat(language).format;
   const names = new Intl.DisplayNames([language], { type: "region" });
-  const date = new Date(through).toLocaleDateString(language, {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
   const active = hover || selected;
   const label = (id) => (id === "HK" ? t("regions.hk") : names.of(id) || id);
   const toggle = (id) => setSelected(selected === id ? null : id);
@@ -244,6 +280,7 @@ export default function Visitors() {
   return (
     <>
       <Summary
+        ref={summary}
         id="visitors"
         type="button"
         aria-expanded={open}
@@ -252,14 +289,11 @@ export default function Visitors() {
       >
         <FontAwesomeIcon icon={faGlobe} />
         {t("home.visitors.summary", { count: users })}
-        <FontAwesomeIcon icon={faChevronDown} />
+        <FontAwesomeIcon icon={faChevronUp} />
       </Summary>
       <Details ref={details} id="visitor-details" hidden={!open}>
         {open && (
           <>
-            <time dateTime={through}>
-              {t("home.visitors.period", { date })}
-            </time>
             <div className="totals">
               {Object.entries({ users, views, countries: rows.length }).map(
                 ([key, value]) => (

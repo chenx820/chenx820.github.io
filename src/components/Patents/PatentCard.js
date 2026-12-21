@@ -44,15 +44,15 @@ const PatentCard = ({
         {t("patents.inventors")}: {inventor}
       </CardText>
       <ResearchLinks className="patent__links">
-        <Button target="__blank" as="a" href={links.src}>
+        <Button
+          target="_blank"
+          rel="noopener noreferrer"
+          as="a"
+          href={links.src}
+        >
           {t("patents.see-patent")}
         </Button>
-        <IconButton
-          label="file"
-          icon={["fas", "file-pdf"]}
-          href={links.file}
-          target="__blank"
-        />
+        <IconButton label="file" icon={["fas", "file-pdf"]} href={links.file} />
       </ResearchLinks>
     </PatentCardWrapper>
   );

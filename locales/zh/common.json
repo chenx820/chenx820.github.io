@@ -38,7 +38,6 @@
       "users": "独立访客",
       "views": "浏览量",
       "countries": "国家和地区",
-      "period": "截至 {{date}} 的近 30 天",
       "distribution": "各国家和地区的访客数",
       "more": "查看全部 {{total}} 个地区",
       "less": "收起",

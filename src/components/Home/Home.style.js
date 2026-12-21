@@ -16,7 +16,7 @@ export const HomeWrapper = styled.div`
 
 export const Intro = styled.section`
   display: grid;
-  grid-template-columns: 23% minmax(0, 1fr);
+  grid-template-columns: minmax(210px, 23%) minmax(0, 1fr);
   align-items: center;
   column-gap: clamp(24px, 3.5vw, 38px);
   margin-bottom: 48px;
@@ -46,8 +46,11 @@ export const Intro = styled.section`
     width: fit-content;
     max-width: 100%;
   }
-  .portrait {
+  .profile {
     grid-area: 1 / 1 / 3 / 2;
+  }
+  .portrait {
+    display: block;
     width: 100%;
     aspect-ratio: 211 / 225;
     border-radius: 18px;
@@ -74,13 +77,54 @@ export const Intro = styled.section`
       font-size: 0.94em;
     }
   }
+  @media (min-width: 901px) {
+    .details p:last-child {
+      margin-bottom: 0;
+    }
+    .contact {
+      margin-top: 10px;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 0;
+      font-size: 1.0625rem;
+    }
+    .contact a {
+      position: relative;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 38px;
+    }
+    .contact svg {
+      font-size: 1.25rem;
+    }
+    .contact .cv svg {
+      display: none;
+    }
+    .contact span {
+      position: absolute;
+      top: 100%;
+      white-space: nowrap;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .contact a:focus-visible span,
+    .contact:not(:has(a:focus-visible)) a:hover span {
+      opacity: 1;
+    }
+  }
   @media (max-width: 900px) {
     grid-template-columns: 144px minmax(0, 1fr);
+    .profile {
+      display: contents;
+    }
     .portrait {
       grid-area: 1 / 1;
       height: 155px;
     }
-    .details {
+    .details,
+    .contact {
       grid-column: 1/-1;
     }
   }

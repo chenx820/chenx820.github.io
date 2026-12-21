@@ -92,7 +92,12 @@ const News = () => {
                     ),
                   )}
                 {item.includes("BRIDGE") && (
-                  <a className="coverage" href={bridgeCoverage}>
+                  <a
+                    className="coverage"
+                    href={bridgeCoverage}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {t("about.bridge-coverage")}
                   </a>
                 )}

@@ -54,7 +54,7 @@ const Layout = ({ children }) => {
           <Navbar />
         </ThemeToggleContext.Provider>
 
-        <RootWrapper>{children}</RootWrapper>
+        <RootWrapper id="top">{children}</RootWrapper>
         <Footer />
       </>
     </ThemeProvider>

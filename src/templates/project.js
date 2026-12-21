@@ -28,7 +28,9 @@ const Research = ({ data }) => {
       <ul>
         {project.info.links.map((link, i) => (
           <li key={i}>
-            <a href={link[1]}>{link[0]}</a>
+            <a href={link[1]} target="_blank" rel="noopener noreferrer">
+              {link[0]}
+            </a>
           </li>
         ))}
       </ul>

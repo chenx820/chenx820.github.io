@@ -39,7 +39,6 @@
             "users": "Unique visitors",
             "views": "Page views",
             "countries": "Countries & regions",
-            "period": "Last 30 days · through {{date}}",
             "distribution": "Visitors by country or region",
             "more": "Show all {{total}}",
             "less": "Show fewer",

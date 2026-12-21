@@ -107,7 +107,12 @@ const InlineNames = ({ children }) => {
     if (!item) return text;
     const words = text.split(" ");
     return (
-      <Institution key={i} href={item.href}>
+      <Institution
+        key={i}
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         {words.map((word, index) => (
           <React.Fragment key={index}>
             {index > 0 && " "}

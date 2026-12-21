@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const cheerio = require("cheerio");
 const matter = require("gray-matter");
+const { siteUrl } = require("../config/website");
 const tags = require("../src/data/noteTags.json");
 const { getNoteTagSlug } = require("../src/components/Notes/noteTag");
 const en = require("../locales/en/common.json");
@@ -180,7 +181,7 @@ for (const language of ["en", "zh"]) {
     const home = html(`${prefix}/`);
     const page = html(route);
     assert.ok(home(`a[href="${route}"]`).length);
-    assert.ok(page(`footer a[href="${route}"]`).length);
+    assert.ok(page(`#main-nav a[href="${route}"]`).length);
     assert.equal(page("h1").text(), language === "zh" ? "生活片段" : "Moments");
     const legacy = html(`${prefix}/gallery/`);
     assert.equal(legacy("a").attr("href"), route);
@@ -199,6 +200,8 @@ for (const language of ["en", "zh"]) {
       const row = page(`article#${paper.figure}`);
       assert.equal(row.find(".authors").text(), paper.authors);
       assert.equal(row.find(".authors strong").text(), "Chen Huang");
+      assert.equal(row.find(".authors img").length, 1);
+      assert.equal(row.find(".authors strong img.author-avatar").length, 1);
       assert.equal(
         row.find("dialog a").first().attr("href"),
         paper.figureSource,
@@ -217,6 +220,10 @@ for (const language of ["en", "zh"]) {
           `${prefix}/publications/#${paper.figure}`,
         );
         assert.equal(selected.find(".authors").text(), paper.authors);
+        assert.equal(
+          selected.find(".authors").html(),
+          row.find(".authors").html(),
+        );
         assert.equal(
           selected.find("button img").attr("src"),
           row.find("button img").attr("src"),
@@ -308,6 +315,9 @@ for (const language of ["en", "zh"]) {
   }
 
   test(`${language}: all generated pages have matching language, metadata and counterpart`, () => {
+    const homeFooter = html(`${prefix}/`)("main + footer");
+    assert.equal(homeFooter.find("nav").length, 0);
+    assert.equal(homeFooter.find('a[href="#top"]').length, 1);
     const files = fs
       .readdirSync(path.join(root, "public/page-data"), { recursive: true })
       .filter(
@@ -319,6 +329,19 @@ for (const language of ["en", "zh"]) {
       if (data.result?.pageContext?.language !== language) continue;
       const route = data.path;
       const page = html(route);
+      assert.equal(page("main#top + footer").html(), homeFooter.html(), route);
+      for (const element of page("a[href]").toArray()) {
+        const link = page(element);
+        const url = new URL(link.attr("href"), siteUrl);
+        if (!/^https?:$/.test(url.protocol) || url.origin === siteUrl) continue;
+        const message = `${route} → ${url.href}`;
+        assert.equal(link.attr("target"), "_blank", message);
+        assert.match(
+          link.attr("rel") || "",
+          /\b(noopener|noreferrer)\b/,
+          message,
+        );
+      }
       assert.equal(page("html").attr("lang"), language, route);
       assert.ok(page("head title").text(), `${route}: server-rendered title`);
       assert.equal(

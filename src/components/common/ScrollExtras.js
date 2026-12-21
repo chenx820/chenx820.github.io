@@ -57,13 +57,16 @@ const ScrollExtras = ({ showProgress = true }) => {
 
   useEffect(() => {
     let ticking = false;
+    const footer = document.querySelector("main + footer");
 
     const update = () => {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0);
-      setVisible(scrollTop > 400);
+      const footerVisible =
+        footer && footer.getBoundingClientRect().top < window.innerHeight;
+      setVisible(scrollTop > 400 && !footerVisible);
       ticking = false;
     };
 

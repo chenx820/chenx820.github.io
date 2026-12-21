@@ -45,7 +45,11 @@ const Goodies = () => {
                 {obj[1].map((link) => {
                   return (
                     <li key={link[0]}>
-                      <a target="__blank" href={link[0]}>
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={link[0]}
+                      >
                         {link[1]}
                       </a>
                     </li>

@@ -6,7 +6,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 const IconLink = ({ label, className, href, icon }) => {
   return (
     <a
-      target="__blank"
+      target="_blank"
+      rel="noopener noreferrer"
       aria-label={label}
       title={label}
       className={className}

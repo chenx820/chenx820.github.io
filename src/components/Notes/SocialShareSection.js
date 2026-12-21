@@ -15,24 +15,24 @@ const SocialShareSection = ({ baseSlugUrl, title }) => {
     <div className="note__social-share">
       <a
         aria-label={t("common.share-platform", { platform: "Facebook" })}
-        rel="noopener norefferer"
-        target="__blank"
+        rel="noopener noreferrer"
+        target="_blank"
         href={fbShareLink}
       >
         <FontAwesomeIcon style={{ fontSize: 24 }} icon={["fab", "facebook"]} />
       </a>
       <a
         aria-label={t("common.share-platform", { platform: "Twitter" })}
-        rel="noopener norefferer"
-        target="__blank"
+        rel="noopener noreferrer"
+        target="_blank"
         href={twShareLink}
       >
         <FontAwesomeIcon style={{ fontSize: 24 }} icon={["fab", "twitter"]} />
       </a>
       <a
         aria-label={t("common.share-platform", { platform: "Reddit" })}
-        rel="noopener norefferer"
-        target="__blank"
+        rel="noopener noreferrer"
+        target="_blank"
         href={rdShareLink}
       >
         <FontAwesomeIcon style={{ fontSize: 24 }} icon={["fab", "reddit"]} />

@@ -46,8 +46,8 @@ const NotePost = ({ data, pageContext }) => {
             <a
               style={{ fontSize: "16px" }}
               aria-label={t("common.edit-on-github")}
-              rel="noopener norefferer"
-              target="__blank"
+              rel="noopener noreferrer"
+              target="_blank"
               href={githubLink}
             >
               <FontAwesomeIcon style={{ fontSize: 18 }} icon="edit" />{" "}

@@ -65,6 +65,10 @@ module.exports = {
         plugins: [
           `gatsby-remark-embedder`,
           {
+            resolve: "gatsby-remark-external-links",
+            options: { siteUrl: config.siteUrl },
+          },
+          {
             resolve: `gatsby-remark-katex`,
             options: { strict: `ignore` },
           },

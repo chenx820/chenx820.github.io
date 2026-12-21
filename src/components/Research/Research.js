@@ -158,7 +158,12 @@ const Research = ({ projects, papers }) => {
                 components={Object.fromEntries(
                   dotProjects.map(({ id, repository }) => [
                     id,
-                    <a key={id} href={`https://github.com/${repository}`} />,
+                    <a
+                      key={id}
+                      href={`https://github.com/${repository}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    />,
                   ]),
                 )}
               />

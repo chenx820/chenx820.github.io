@@ -22,15 +22,24 @@ const About = ({ portrait }) => {
           <InlineNames>{t("global.affiliation")}</InlineNames>
         </p>
       </div>
-      <img className="portrait" src={portrait} alt={t("global.name")} />
       <div className="details">
         <p>
           <Trans
             i18nKey="home.focus"
             components={{
-              lab: <a href="https://www.innovationadvancedlab.com/" />,
+              lab: (
+                <a
+                  href="https://www.innovationadvancedlab.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              ),
               advisor: (
-                <a href="https://research.cuhk.edu.hk/en/persons/zhiding-liang/" />
+                <a
+                  href="https://research.cuhk.edu.hk/en/persons/zhiding-liang/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
               ),
             }}
           />
@@ -38,24 +47,44 @@ const About = ({ portrait }) => {
         <p>
           <InlineNames>{t("home.background")}</InlineNames>
         </p>
+      </div>
+      <div className="profile">
+        <img className="portrait" src={portrait} alt={t("global.name")} />
         <div className="contact">
           <a href="mailto:chen.huang678@gmail.com">
             <FontAwesomeIcon icon="envelope" />
-            {t("common.email")}
+            <span>{t("common.email")}</span>
           </a>
-          <a href="https://scholar.google.com/citations?user=3hd6xq4AAAAJ">
+          <a
+            href="https://scholar.google.com/citations?user=3hd6xq4AAAAJ"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FontAwesomeIcon icon={faGraduationCap} />
-            Scholar
+            <span>Scholar</span>
           </a>
-          <a href="https://github.com/chenx820">
+          <a
+            href="https://github.com/chenx820"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FontAwesomeIcon icon={["fab", "github"]} />
-            GitHub
+            <span>GitHub</span>
           </a>
-          <a href="https://linkedin.com/in/chen-huang-820x/">
+          <a
+            href="https://linkedin.com/in/chen-huang-820x/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FontAwesomeIcon icon={["fab", "linkedin"]} />
-            LinkedIn
+            <span>LinkedIn</span>
           </a>
-          <a href="/CV_ChenHuang.pdf" target="_blank" rel="noopener noreferrer">
+          <a
+            className="cv"
+            href="/CV_ChenHuang.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <FontAwesomeIcon icon={faFileLines} />
             CV
           </a>
