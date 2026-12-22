@@ -1,5 +1,20 @@
 [
-  {"title":"Method and system for generating and optimizing functional-zone structural layouts of a neutral-atom quantum computer","date":"2026-12-22","number":"CN123335967A","platform":"neutral-atoms","status":"Published","inventor":"Jiayi Zhong, Chen Huang, Zhemin Zhang","details":"Application No. 202611531752.X; filed 2026-09-30; applicant: OPEN-QI","links":{"src":"","file":"/patents/patent-202611531752X.pdf"},"description":""},
+  {
+    "title": "Method and system for generating and optimizing functional-zone structural layouts of a neutral-atom quantum computer",
+    "date": "2026-12-22",
+    "number": "CN123335967A",
+    "platform": "neutral-atoms",
+    "status": "Published",
+    "inventor": "Jiayi Zhong, Chen Huang, Zhemin Zhang",
+    "links": {
+      "src": "/patents/patent-202611531752X.pdf#page=1",
+      "file": "/patents/patent-202611531752X.pdf"
+    },
+    "description": "",
+    "figureNumber": 7,
+    "figurePage": 30,
+    "summary": "The method uses a circuit’s two-qubit gates to size storage and entangling zones, then compares layouts by how far atoms must travel."
+  },
   {
     "title": "Neutral atomic quantum circuit compilation method and system, electronic device, storage medium and computer program product",
     "date": "2025-09-12",

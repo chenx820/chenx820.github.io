@@ -31,7 +31,6 @@ const PatentCard = ({
   inventor,
   links,
   description,
-  details,
 }) => {
   const { t } = useTranslation();
 
@@ -44,17 +43,24 @@ const PatentCard = ({
       <CardText>
         {t("patents.inventors")}: {inventor}
       </CardText>
-      {details && <CardText>{details}</CardText>}
       <ResearchLinks className="patent__links">
-        {links && links.src && (<Button
-          target="_blank"
-          rel="noopener noreferrer"
-          as="a"
-          href={links.src}
-        >
-          {t("patents.see-patent")}
-        </Button>)}
-        {links && links.file && <IconButton label="file" icon={["fas", "file-pdf"]} href={links.file} />}
+        {links && links.src && (
+          <Button
+            target="_blank"
+            rel="noopener noreferrer"
+            as="a"
+            href={links.src}
+          >
+            {t("patents.see-patent")}
+          </Button>
+        )}
+        {links && links.file && (
+          <IconButton
+            label="file"
+            icon={["fas", "file-pdf"]}
+            href={links.file}
+          />
+        )}
       </ResearchLinks>
     </PatentCardWrapper>
   );

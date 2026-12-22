@@ -54,7 +54,6 @@ export const query = graphql`
         status
         inventor
         summary
-        details
         figurePage
         figureNumber
         applicationPdf
@@ -74,7 +73,6 @@ export const query = graphql`
         status
         inventor
         summary
-        details
         figurePage
         figureNumber
         applicationPdf
