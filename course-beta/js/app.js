@@ -98,15 +98,15 @@ window.addEventListener('pagehide',rememberStep);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')rememberStep()});
 function fill(t){return String(t).replace(/\{([A-Za-z_]\w*)\}/g,(m,k)=>S.carry[k]!==undefined?S.carry[k]:m)}
 function typesetMath(root){typesetCourseMath(root)}
-function progressHeader(label,progress){return `<header class="site-header"><div class="shell"><div class="header-row"><a class="brand" href="https://space-qat.com/" aria-label="访问量立方官网"><img src="spaceqat-logo.png?v=20261031" alt="量立方 SpaceQat" width="4221" height="1639"></a><span class="step-label">${label}</span></div><div class="progress" role="progressbar" aria-label="课程完成进度" aria-valuemin="0" aria-valuemax="${allIds().length}" aria-valuenow="${allIds().filter(id=>S.done[id]).length}"><span style="--progress:${progress}%"></span></div></div></header>`}
-function siteFooter(){return `<footer class="site-footer"><div class="shell"><span>© 2026 量立方 SpaceQat</span><a href="https://space-qat.com/">量立方官网</a></div></footer>`}
+function progressHeader(label,progress){return `<header class="site-header"><div class="shell"><div class="header-row"><a class="brand" href="https://space-qat.com/" target="_blank" rel="noopener noreferrer" aria-label="访问量立方官网"><img src="spaceqat-logo.png?v=20261031" alt="量立方 SpaceQat" width="4221" height="1639"></a><span class="step-label">${label}</span></div><div class="progress" role="progressbar" aria-label="课程完成进度" aria-valuemin="0" aria-valuemax="${allIds().length}" aria-valuenow="${allIds().filter(id=>S.done[id]).length}"><span style="--progress:${progress}%"></span></div></div></header>`}
+function siteFooter(){return `<footer class="site-footer"><div class="shell"><span>© 2026 量立方 SpaceQat</span><a href="https://space-qat.com/" target="_blank" rel="noopener noreferrer">量立方官网</a></div></footer>`}
 function showWelcome(){
   const dialog=document.createElement('dialog');
   dialog.className='welcome-dialog';
   dialog.setAttribute('aria-labelledby','welcome-title');
   dialog.setAttribute('aria-describedby','welcome-intro');
   dialog.innerHTML=`<section class="welcome-card">
-    <a href="https://space-qat.com/" aria-label="访问量立方官网"><img class="welcome-brand" src="spaceqat-logo.png?v=20261031" alt="量立方 SpaceQat" width="116"></a>
+    <a href="https://space-qat.com/" target="_blank" rel="noopener noreferrer" aria-label="访问量立方官网"><img class="welcome-brand" src="spaceqat-logo.png?v=20261031" alt="量立方 SpaceQat" width="116"></a>
     <h2 id="welcome-title" tabindex="-1" autofocus>欢迎走进量子计算的世界</h2>
     <p id="welcome-intro">面向零基础学习者，通过问答、实验和代码示例认识量子计算。</p>
     <div class="welcome-credit"><img src="assets/openqi-mark.png" alt="" width="48"><p>本互动课程由<strong><a href="https://open-qi.com/" target="_blank" rel="noopener noreferrer">通源量智</a></strong>贡献</p></div>
