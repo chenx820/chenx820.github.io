@@ -118,6 +118,24 @@ sync_remote() {
     print_success "Remote changes synced"
 }
 
+# A connection can drop after GitHub updates the ref but before Git gets the reply.
+push_branch() {
+    local repo="$1" branch="$2" expected remote
+    shift 2
+    expected=$(git -C "$repo" rev-parse --verify HEAD) || return 1
+    if git -C "$repo" -c http.version=HTTP/1.1 push "$@" origin "HEAD:refs/heads/$branch"; then
+        return 0
+    fi
+
+    print_warning "Push reported an error. Checking origin/$branch..."
+    remote=$(git -C "$repo" -c http.version=HTTP/1.1 ls-remote --exit-code origin "refs/heads/$branch") || return 1
+    if [ "$remote" != "$expected"$'\t'"refs/heads/$branch" ]; then
+        print_error "Expected $expected on origin/$branch, found ${remote%%[[:space:]]*}."
+        return 1
+    fi
+    print_success "Confirmed $expected on origin/$branch."
+}
+
 # Keep source and workflow configuration on GitHub in sync before publishing.
 push_source() {
     if [ -n "$(git status --porcelain)" ]; then
@@ -125,7 +143,7 @@ push_source() {
         return 1
     fi
     print_status "Pushing source and workflow configuration to origin/main..."
-    if ! git push origin HEAD:refs/heads/main; then
+    if ! push_branch . main; then
         print_error "Source push failed; website publication was not started. Resolve the reported error and rerun ./deploy.sh."
         return 1
     fi
@@ -211,7 +229,7 @@ deploy_to_gh_pages() {
     if ! git -C "$DEPLOY_DIR" diff --cached --quiet; then
         git -C "$DEPLOY_DIR" commit -m "Auto deploy - $(date '+%Y-%m-%d %H:%M:%S')"
         print_status "Pushing incremental changes to GitHub Pages..."
-        git -C "$DEPLOY_DIR" push origin "$BRANCH" --set-upstream
+        push_branch "$DEPLOY_DIR" "$BRANCH" --set-upstream
     else
         print_status "No changes to deploy. Skipping push."
     fi

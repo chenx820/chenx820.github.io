@@ -131,6 +131,37 @@ main
         self.assertIn("Source push failed", result.stdout)
         self.assertFalse((self.root / "published").exists())
 
+    def test_lost_push_reply_requires_exact_remote_commit(self):
+        # Simulate Git failing after the server has already accepted the push.
+        script = FUNCTIONS + '''
+git() {
+    case " $* " in
+        *" push "*)
+            if [ "$ACCEPT" = yes ]; then
+                command git "$@" || return 1
+            fi
+            return 128
+            ;;
+        *) command git "$@" ;;
+    esac
+}
+push_branch local "$BRANCH"
+'''
+        for branch in ("main", "gh-pages"):
+            for accept in ("no", "yes"):
+                with self.subTest(branch=branch, accept=accept):
+                    expected = self.commit("local", "page.txt", branch + accept)
+                    result = subprocess.run(
+                        ["bash", "-c", script], cwd=self.root,
+                        env=dict(self.env, BRANCH=branch, ACCEPT=accept),
+                        text=True, capture_output=True,
+                    )
+                    if accept == "yes":
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertIn("Confirmed " + expected, result.stdout)
+                    else:
+                        self.assertNotEqual(result.returncode, 0)
+
     def test_failed_build_does_not_push_source(self):
         before = self.git("--git-dir=remote.git", "rev-parse", "main")
         result = self.deploy(build_exit=1)
