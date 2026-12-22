@@ -106,23 +106,13 @@ const PatentEntry = ({ patent }) => {
       )}
       <div style={!hasFigure ? { gridColumn: "1 / -1" } : undefined}>
         <h3>
-          <a href={links.src} target="_blank" rel="noopener noreferrer">
-            {title}
-          </a>{" "}
-          <Badge>{status}</Badge>
+          {links.src ? <a href={links.src} target="_blank" rel="noopener noreferrer">{title}</a> : title}{" "}
+                    <Badge>{status}</Badge>
         </h3>
         <Authors authors={inventor} label={t("patents.inventors")} />
         <Resources>
-          <a
-            href={links.src}
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Google Patents"
-          >
-            <FontAwesomeIcon icon={faFileLines} />
-            {number}
-          </a>
-          {links.file && (
+          {links.src ? <a href={links.src} target="_blank" rel="noopener noreferrer" title="Google Patents"><FontAwesomeIcon icon={faFileLines} /> {number}</a> : <span><FontAwesomeIcon icon={faFileLines} /> {number}</span>}
+                    {links.file && (
             <>
               <span aria-hidden="true">/</span>
               <a href={links.file} target="_blank" rel="noopener noreferrer">
@@ -134,6 +124,7 @@ const PatentEntry = ({ patent }) => {
           <time>{date}</time>
         </Resources>
         {patent.summary && <p>{patent.summary}</p>}
+        {patent.details && <p>{patent.details}</p>}
       </div>
     </Paper>
   );

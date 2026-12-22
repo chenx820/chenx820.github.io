@@ -49,6 +49,7 @@ const Patents = () => {
               file
             }
             description
+            details
           }
         }
       }
@@ -66,6 +67,7 @@ const Patents = () => {
               file
             }
             description
+            details
           }
         }
       }
@@ -122,6 +124,7 @@ const Patents = () => {
             inventor={node.inventor}
             links={node.links}
             description={node.description}
+            details={node.details}
           />
         ))}
       </Slider>
